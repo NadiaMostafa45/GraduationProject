@@ -82,20 +82,7 @@ function SignUp() {
               />
               </div>
 
-              {/* Remember Me */}
-              <div className="flex items-center mt-4 ">
-                <input
-                  type="checkbox"
-                  id="remember"
-                  className="w-4 h-4 text-blue-600 focus:ring-blue-500 border-blue-500 bg-blue-400 rounded text-white"
-                />
-                <label
-                  htmlFor="remember"
-                  className="ml-2 text-gray-600 text-sm select-none"
-                >
-                  Remember me?
-                </label>
-              </div>
+             
 
               {/* Submit Button */}
               <button

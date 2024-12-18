@@ -1,6 +1,33 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom"; // تعديل الاستيراد
+import { loginApi } from "../../api/endPints";
 import imgLogin from "../../assets/imgLogin.jpg";
 import Logo from "../../assets/Logo.jpg";
+
 function Login() {
+  const [Email, setEmail] = useState("");
+  const [Password, setPassword] = useState("");
+  const [RememberMe, setRememberMe] = useState(false);
+  const [message, setMessage] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const loginData = { Email, Password, RememberMe };
+      const response = await loginApi(loginData);
+
+      const successMessage =response.message || response?.message || "Login successful";
+      setMessage(successMessage);
+
+      if (response) {
+        navigate("Home");
+      }
+    } catch (error) {
+      setMessage(error.message || "Login failed");
+    }
+  };
   return (
     <div>
       {/* logo */}
@@ -47,19 +74,41 @@ function Login() {
             <hr className="border-gray-400 flex-grow" />
           </div>
 
-          <form className="w-full max-w-md">
+          <form className="w-full max-w-md" onSubmit={handleSubmit}>
             <input
               type="email"
+              value={Email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
               placeholder="Your email"
               className="w-full px-4 py-3 mb-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
             <input
               type="password"
+              value={Password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
               placeholder="Password"
               className="w-full px-4 py-3 mb-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
+            {/* Remember Me */}
+            <div className="flex items-center mt-4 ">
+              <input
+                type="checkbox"
+                checked={RememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                id="remember"
+                className="w-4 h-4 text-blue-600 focus:ring-blue-500 border-blue-500 bg-blue-400 rounded text-white"
+              />
+              <label
+                htmlFor="remember"
+                className="ml-2 text-gray-600 text-sm select-none"
+              >
+                Remember me?
+              </label>
+            </div>
             <a
-              href="#"
+              href="/ForgetPassward"
               className="text-[#8eafc6] text-sm mb-4 block text-right hover:underline"
             >
               Forget your password?
@@ -71,7 +120,7 @@ function Login() {
               Log in
             </button>
           </form>
-
+          {message && <p>{message}</p>}
           <p className="text-gray-600 mt-6 text-center">
             Don’t have an account?{" "}
             <a href="/SignUp" className="text-[#8eafc6] hover:underline">
