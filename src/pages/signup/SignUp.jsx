@@ -3,7 +3,7 @@ import Logo from "../../assets/Logo.jpg";
 
 function SignUp() {
   return (
-    <div className="flex flex-col mt-2  h-screen w-full">
+    <div className="flex flex-col mt-2  h-screen w-full p-4">
       {/* Logo Section */}
       <div className="flex  gap-2  mb-2 ">
         <img src={Logo} alt="Logo" className="w-6 h-8" />

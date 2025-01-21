@@ -1,4 +1,5 @@
 import Logo from "../../assets/Logo.jpg";
+import { Link } from "react-router-dom";
 const Header = () => {
   return (
     <header className="fixed top-0 left-0 w-full bg-white z-50">
@@ -10,18 +11,21 @@ const Header = () => {
 
         {/* Navigation */}
         <nav className="space-x-8 font-medium">
-          <a href="#ra7ala" className="hover:text-[#4f9ed2]">
+          <Link to="ra7ala" className="hover:text-[#4f9ed2]">
             Ra7ala
-          </a>
-          <a href="#discover" className="hover:text-[#4f9ed2]">
+          </Link>
+          <Link to="discover" className="hover:text-[#4f9ed2]">
             Discover
-          </a>
-          <a href="#cities" className="hover:text-[#4f9ed2]">
+          </Link>
+          <Link to="cities" className="hover:text-[#4f9ed2]">
             Cities
-          </a>
-          <a href="#plans" className="hover:text-[#4f9ed2]">
+          </Link>
+          <Link to="plans" className="hover:text-[#4f9ed2]">
             Plans
-          </a>
+          </Link>
+          <Link to="tour-guide" className="hover:text-[#4f9ed2]">
+            Tour Guide
+          </Link>
         </nav>
 
         {/* User Section */}
@@ -41,7 +45,7 @@ const Header = () => {
           </svg>
           <span className="text-gray-600">Welcome Back</span>
           <img
-            src="https://via.placeholder.com/40"
+            src="https://th.bing.com/th/id/R.ba8fe1a0fc14ceffe284896f1ecb6ab7?rik=EPoQwKIZoZbTEQ&pid=ImgRaw&r=0"
             alt="User"
             className="w-10 h-10 rounded-full border border-gray-300"
           />

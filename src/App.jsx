@@ -9,6 +9,11 @@ import CreateNewPassward from "./pages/verification/CreateNewPassward";
 import VerificationPage from "./pages/verification/Verify";
 import Header from "./utils/layout/Header";
 import Footer from "./utils/layout/Footer";
+import HomeContent from "./pages/home/HomeContent/HomeContent";
+// import ContentDiscover from "./pages/home/ContentDiscover";
+// import ContentExploreCities from "./pages/home/ContentExploreCities";
+// import ContentChooseYourPlan from "./pages/home/ContentChooseYourPlan";
+// import ContentTourGuide from "./pages/home/ContentTourGuide";
 function App() {
   console.log("hello");
   return (
@@ -25,8 +30,10 @@ function App() {
         <Route
           path="Home"
           element={
-            <div className="w-full">
+            <div>
               <Header />
+              <HomeContent />
+             
               <Footer />
             </div>
           }

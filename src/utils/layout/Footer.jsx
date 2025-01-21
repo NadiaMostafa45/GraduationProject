@@ -1,6 +1,6 @@
 const Footer = () => {
   return (
-    <footer className="fixed bottom-0 left-0 right-0 w-full bg-[#275878] text-white py-10 p-10 md:p-12">
+    <footer className="w-full bottom-0 left-0 right-0  bg-[#275878] text-white  p-10 md:p-12">
       <div className="container mx-auto w-full grid grid-cols-1 md:grid-cols-3 text-start ">
         {/* Section 1 */}
         <div className="flex text-start flex-col ">
