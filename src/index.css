@@ -40,5 +40,9 @@ button {
   cursor: pointer;
   transition: border-color 0.25s;
 }
+.main.active
+{
+  color: #4f9ed2;
+}
 
 

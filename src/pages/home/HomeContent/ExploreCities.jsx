@@ -59,7 +59,7 @@ export default function ExploreCities() {
             &lt;
           </button>
           <button
-            className="w-12 h-12 flex justify-center items-center rounded-full bg-[#46a0db] text-white shadow-lg hover:bg-blue-600 transition duration-300"
+            className="w-12 h-12 flex justify-center items-center rounded-full bg-[#46a0db] text-white shadow-lg hover:bg-[#275878] transition duration-300"
             style={{ boxShadow: "0 4px 16px rgba(70, 160, 219, 0.5)" }}
             onClick={() => handleScroll(1)}
           >

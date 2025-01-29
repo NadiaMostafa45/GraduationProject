@@ -36,7 +36,7 @@ export const DescoverApi=async()=>
 {
   try{
 
-    const response =await axios.get(`${BASE_URL}/Hotels/GetHotels`)
+    const response =await axios.get(`${BASE_URL}/HomePage/GetPlaces`)
     console.log("this is response",response);
     return response.data;
      

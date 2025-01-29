@@ -1,5 +1,5 @@
 import Logo from "../../assets/Logo.jpg";
-import { Link } from "react-router-dom";
+import {  NavLink } from "react-router-dom";
 const Header = () => {
   return (
     <header className="fixed top-0 left-0 w-full bg-white z-50">
@@ -11,21 +11,21 @@ const Header = () => {
 
         {/* Navigation */}
         <nav className="space-x-8 font-medium">
-          <Link to="ra7ala" className="hover:text-[#4f9ed2]">
+          <NavLink to="/Home" className="main hover:text-[#4f9ed2]">
             Ra7ala
-          </Link>
-          <Link to="discover" className="hover:text-[#4f9ed2]">
+          </NavLink>
+          <NavLink to="/Home/discover" className="main hover:text-[#4f9ed2]">
             Discover
-          </Link>
-          <Link to="cities" className="hover:text-[#4f9ed2]">
+          </NavLink>
+          <NavLink to="/Home/cities" className="main hover:text-[#4f9ed2]">
             Cities
-          </Link>
-          <Link to="plans" className="hover:text-[#4f9ed2]">
+          </NavLink>
+          <NavLink to="/Home/plans" className="main hover:text-[#4f9ed2]">
             Plans
-          </Link>
-          <Link to="tour-guide" className="hover:text-[#4f9ed2]">
+          </NavLink>
+          <NavLink to="/Home/tour-guide" className="main hover:text-[#4f9ed2]">
             Tour Guide
-          </Link>
+          </NavLink>
         </nav>
 
         {/* User Section */}

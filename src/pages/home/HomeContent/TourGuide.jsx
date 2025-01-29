@@ -81,7 +81,7 @@ const TourGuide = () => {
       <div className="flex flex-col items-end mt-4">
         <div className="flex space-x-4">
           <button
-            className="w-12 h-12 flex justify-center items-center rounded-full border-2 bg-white border-blue-500 text-[#46a0db] shadow-lg hover:bg-[#275878] transition duration-300"
+            className="w-12 h-12 flex justify-center items-center rounded-full border-2 bg-white border-blue-500 text-[#46a0db] shadow-lg hover:bg-blue-100 transition duration-300"
             style={{ boxShadow: "0 4px 6px rgba(70, 160, 219, 0.5)" }}
             onClick={() => handleScroll(-1)}
           >
