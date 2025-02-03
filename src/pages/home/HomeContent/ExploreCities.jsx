@@ -1,5 +1,5 @@
 import { useRef } from "react";
-
+import { Link } from "react-router-dom";
 export default function ExploreCities() {
   const scrollContainerRef = useRef(null);
 
@@ -12,9 +12,8 @@ export default function ExploreCities() {
 
   return (
     <section className="mb-12">
-      <h2 className="flex text-start text-2xl font-bold mb-4">
-        Explore Cities
-      </h2>
+            <h2 className="text-start text-2xl font-bold mb-6"><Link className="main hover:text-[#4f9ed2] font-bold " to="/Home/cities">Explore Cities</Link></h2>
+
       <div
         ref={scrollContainerRef}
         className="flex space-x-4 overflow-y-auto scrollbar-hide"

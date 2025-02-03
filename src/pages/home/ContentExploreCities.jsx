@@ -22,7 +22,7 @@ const ContentExploreCities = () => {
   return (
     <section className="mb-12 p-12">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold">Explore Cities</h2>
+        <h2 className="main cursor-pointer text-2xl  hover:text-[#4f9ed2] font-bold">Explore Cities</h2>
         <input
           type="text"
           placeholder="Search cities..."

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
-import { DescoverApi } from "../../../api/endPints"
+import { DescoverApi } from "../../../api/endPints";
+import { Link } from "react-router-dom";
 
 const Discover = () => {
   const [places, setPlaces] = useState([]);
@@ -11,17 +12,38 @@ const Discover = () => {
     const fetchPlaces = async () => {
       try {
         const data = await DescoverApi();
-        setPlaces(data);
-        
+        console.log("Fetched places data:", data.places);
+
+        if (data && Array.isArray(data.places)) {
+          const baseUrl = "http://localhost:5185"; 
+
+          const cleanedData = data.places.map((place) => ({
+            name: place.name?.replace(/\\|"/g, "") || "Unknown Place",
+            type: place.type?.replace(/\\|"/g, "") || "Unknown Type",
+            location: place.location?.replace(/\\|"/g, "") || "Unknown Location",
+            thumbnailUrl: place.thumbnailUrl
+              ? place.thumbnailUrl.startsWith("http")
+                ? place.thumbnailUrl
+                : `${baseUrl}${place.thumbnailUrl}`
+              : "/default-image.png",
+          }));
+
+          console.log("Processed image URLs:", cleanedData.map(p => p.thumbnailUrl));
+
+          setPlaces(cleanedData);
+        } else {
+          setPlaces([]);
+        }
       } catch (err) {
+        console.error("Error fetching places:", err);
         setError(err.message || "Something went wrong!");
       } finally {
         setLoading(false);
       }
     };
+
     fetchPlaces();
   }, []);
-  console.log(places);
 
   const handleScroll = (direction) => {
     if (scrollContainerRef.current) {
@@ -32,35 +54,29 @@ const Discover = () => {
 
   return (
     <section className="mb-12">
-      <h2 className="text-start text-2xl font-bold mb-6">Discover</h2>
-      
+      <h2 className="text-start text-2xl font-bold mb-6">
+        <Link className="main hover:text-[#4f9ed2] font-bold" to="/Home/discover">
+          Discover
+        </Link>
+      </h2>
+
       {loading ? (
         <p>Loading...</p>
       ) : error ? (
         <p className="text-red-500">{error}</p>
-      ) : (
-        <div
-          ref={scrollContainerRef}
-          className="flex space-x-4 overflow-y-auto scrollbar-hide"
-        >
+      ) : places.length > 0 ? (
+        <div ref={scrollContainerRef} className="flex space-x-4 overflow-y-auto scrollbar-hide">
           {places.map((place, index) => (
-            <div
-              key={index}
-              className="min-w-[200px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
-            >
+            <div key={index} className="min-w-[200px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
               <div className="relative">
                 <img
-                  src={place.imageUrl || "https://via.placeholder.com/200"}
+                  src={place.thumbnailUrl}
                   alt={place.name || "Place"}
                   className="w-full h-48 object-cover"
+                  onError={(e) => { e.target.src = "/default-image.png"; }} // في حالة فشل التحميل
                 />
                 <p className="absolute bottom-2 left-2 text-white px-3 py-1 rounded text-lg flex items-center space-x-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    width="1em"
-                    height="1em"
-                  >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em">
                     <path
                       fill="white"
                       fillRule="evenodd"
@@ -78,12 +94,7 @@ const Discover = () => {
                     <span className="ml-1 text-sm text-gray-600">{place.rating || "N/A"}</span>
                   </div>
                   <button className="bg-white w-10 h-10 rounded-full">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="red"
-                      viewBox="0 0 24 24"
-                      className="flex w-5 h-5 justify-center"
-                    >
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="red" viewBox="0 0 24 24" className="flex w-5 h-5 justify-center">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
                   </button>
@@ -93,20 +104,20 @@ const Discover = () => {
             </div>
           ))}
         </div>
+      ) : (
+        <p className="text-gray-500">No places available.</p>
       )}
 
       <div className="flex flex-col items-end mt-4">
         <div className="flex space-x-4">
           <button
             className="w-12 h-12 flex justify-center items-center rounded-full border-2 bg-white border-blue-500 text-[#46a0db] shadow-lg hover:bg-blue-100 transition duration-300"
-            style={{ boxShadow: "0 4px 6px rgba(70, 160, 219, 0.5)" }}
             onClick={() => handleScroll(-1)}
           >
             &lt;
           </button>
           <button
             className="w-12 h-12 flex justify-center items-center rounded-full bg-[#46a0db] text-white shadow-lg hover:bg-[#275878] transition duration-300"
-            style={{ boxShadow: "0 4px 16px rgba(70, 160, 219, 0.5)" }}
             onClick={() => handleScroll(1)}
           >
             &gt;

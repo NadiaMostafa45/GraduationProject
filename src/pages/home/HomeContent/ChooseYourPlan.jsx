@@ -1,5 +1,5 @@
 import { useRef } from "react";
-
+import { Link } from "react-router-dom";
 const ChooseYourPlan = () => {
   const scrollContainerRef = useRef(null);
 
@@ -12,9 +12,8 @@ const ChooseYourPlan = () => {
 
   return (
     <section className="mb-12">
-      <h2 className="flex text-start text-2xl font-bold mb-4">
-        Choose Your Plan
-      </h2>
+           <h2 className="text-start text-2xl font-bold mb-6"><Link className="main hover:text-[#4f9ed2] font-bold " to="/Home/plans">Choose Your Plan</Link></h2>
+
       <div
         ref={scrollContainerRef}
         className="flex space-x-4 overflow-x-auto scrollbar-hide"

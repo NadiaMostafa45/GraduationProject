@@ -1,10 +1,10 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:7138/api";
+
 //Login
 export const loginApi = async (loginData) => {
   try {
-    const response = await axios.post(`${BASE_URL}/Authentication/Login`, loginData);
+    const response = await axios.post(`/api/Authentication/Login`, loginData);
     return response.data;
   } catch (error) {
     throw error.response ? error.response.data : { message: "Server Error" };
@@ -13,7 +13,7 @@ export const loginApi = async (loginData) => {
 //Register
 export const registerApi = async (formData) => {
   try {
-    const response = await axios.post(`${BASE_URL}/Authentication/Register`, formData, {
+    const response = await axios.post(`/api/Authentication/Register`, formData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
@@ -32,18 +32,16 @@ export const registerApi = async (formData) => {
 };
 
 //Home Discover 
-export const DescoverApi=async()=>
-{
-  try{
-
-    const response =await axios.get(`${BASE_URL}/HomePage/GetPlaces`)
-    console.log("this is response",response);
+export const DescoverApi = async () => {
+  try {
+    const response = await axios.get(`/api/HomePage/GetPlaces`);
+    console.log("Full API Response:", response); 
     return response.data;
-     
+  } catch (error) {
+    console.error("API Fetch Error:", error);
+    throw error.response ? error.response.data : { message: error.message };
   }
-  catch(error){
-    throw error.response ? error.response.data : { message:error.response.data };
-
-  }
-
 };
+
+
+

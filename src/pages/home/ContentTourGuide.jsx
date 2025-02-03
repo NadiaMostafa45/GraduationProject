@@ -9,10 +9,10 @@ const ContentTourGuide = () => {
     { id: 4, name: "Miyuki Tanaka", languages: "Japanese, English" },
     { id: 5, name: "Fatima Zahra", languages: "Arabic, Spanish" },
     { id: 6, name: "Ali Ahmed", languages: "English, Arabic" },
-    // أضف المزيد حسب الحاجة
+  
   ];
 
-  // تصفية البيانات بناءً على البحث
+  
   const filteredGuides = guides.filter(
     (guide) =>
       guide.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -21,9 +21,9 @@ const ContentTourGuide = () => {
 
   return (
     <section className="pl-12 pr-12 pb-12">
-      {/* العنوان وحقل البحث في نفس السطر */}
+    
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">All Tour Guides</h2>
+        <h2 className="main cursor-pointer text-2xl  hover:text-[#4f9ed2] font-bold">All Tour Guides</h2>
         <input
           type="text"
           placeholder="Search for a guide or language..."
@@ -33,7 +33,6 @@ const ContentTourGuide = () => {
         />
       </div>
 
-      {/* قائمة المرشدين */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {filteredGuides.length > 0 ? (
           filteredGuides.map((guide) => (

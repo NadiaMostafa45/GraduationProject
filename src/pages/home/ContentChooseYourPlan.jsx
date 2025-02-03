@@ -14,7 +14,7 @@ const ContentChooseYourPlan = () => {
   return (
     <section className="mb-12 p-10">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">Choose Your Plan</h2>
+        <h2 className="main cursor-pointer text-2xl  hover:text-[#4f9ed2] font-bold ">Choose Your Plan</h2>
         <div className="flex items-center gap-4">
           <span>Price</span>
           <input
