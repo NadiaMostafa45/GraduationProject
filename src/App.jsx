@@ -2,8 +2,8 @@ import "./App.css";
 import "./index.css";
 import { Routes, Route, Outlet } from "react-router-dom";
 import Login from "./pages/login/Login";
-import SignUp from "./pages/signup/SignUp";
-import SignUpTour from "./pages/signup/SignUpTour";
+
+import SignUp from "./pages/signup/SignUpTour";
 import ForgetPassward from "./pages/verification/ForgetPassward";
 import CreateNewPassward from "./pages/verification/CreateNewPassward";
 import VerificationPage from "./pages/verification/Verify";
@@ -18,7 +18,7 @@ function LayoutWithHeaderFooter() {
   return (
     <>
       <Header />
-      <main className="mt-20">
+      <main className="mt-20 min-h-[100vh]">
         <Outlet /> 
       </main>
       <Footer />
@@ -33,8 +33,8 @@ function App() {
     <Routes>
     
       <Route path="/" element={<Login />} />
+     
       <Route path="SignUp" element={<SignUp />} />
-      <Route path="SignUpTour" element={<SignUpTour />} />
       <Route path="ForgetPassward" element={<ForgetPassward />} />
       <Route path="CreateNewPassward" element={<CreateNewPassward />} />
       <Route path="Verify" element={<VerificationPage />} />

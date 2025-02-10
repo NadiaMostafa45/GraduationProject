@@ -4,7 +4,7 @@ import axios from "axios";
 //Login
 export const loginApi = async (loginData) => {
   try {
-    const response = await axios.post(`/api/Authentication/Login`, loginData);
+    const response = await axios.post(`/api/Auth/login`, loginData);
     return response.data;
   } catch (error) {
     throw error.response ? error.response.data : { message: "Server Error" };
@@ -13,7 +13,7 @@ export const loginApi = async (loginData) => {
 //Register
 export const registerApi = async (formData) => {
   try {
-    const response = await axios.post(`/api/Authentication/Register`, formData, {
+    const response = await axios.post(`/api/Auth/register`, formData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
@@ -35,6 +35,17 @@ export const registerApi = async (formData) => {
 export const DescoverApi = async () => {
   try {
     const response = await axios.get(`/api/HomePage/GetPlaces`);
+    console.log("Full API Response:", response); 
+    return response.data;
+  } catch (error) {
+    console.error("API Fetch Error:", error);
+    throw error.response ? error.response.data : { message: error.message };
+  }
+};
+//TourGuide
+export const TourGuideApi = async () => {
+  try {
+    const response = await axios.get(`/api/HomePage/GetTourGuides`);
     console.log("Full API Response:", response); 
     return response.data;
   } catch (error) {

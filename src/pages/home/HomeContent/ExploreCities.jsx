@@ -1,7 +1,57 @@
-import { useRef } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+
 export default function ExploreCities() {
   const scrollContainerRef = useRef(null);
+
+  const [cities, setCities] = useState([
+    { id: 1, name: "Cairo", isLiked: false, stars: 3 },
+    { id: 2, name: "North Coast", isLiked: false, stars: 4 },
+    { id: 3, name: "Dahab", isLiked: false, stars: 5 },
+    { id: 4, name: "Alex", isLiked: false, stars: 2 },
+    { id: 5, name: "Gaza", isLiked: false, stars: 4 },
+    { id: 6, name: "Sharm El-Sheikh", isLiked: false, stars: 5 },
+    { id: 7, name: "Luxor", isLiked: false, stars: 3 },
+    { id: 8, name: "Aswan", isLiked: false, stars: 4 },
+    { id: 9, name: "Hurghada", isLiked: false, stars: 5 },
+    { id: 10, name: "Port Said", isLiked: false, stars: 2 },
+    { id: 11, name: "Marsa Alam", isLiked: false, stars: 3 },
+    { id: 12, name: "Taba", isLiked: false, stars: 4 },
+    { id: 13, name: "Suez", isLiked: false, stars: 2 },
+    { id: 14, name: "Ismailia", isLiked: false, stars: 4 },
+    { id: 15, name: "Gouna", isLiked: false, stars: 5 },
+  ]);
+
+  const toggleLike = (id) => {
+    setCities((prevCities) =>
+      prevCities.map((city) =>
+        city.id === id ? { ...city, isLiked: !city.isLiked } : city
+      )
+    );
+  };
+
+  const handleStarClick = (id, stars) => {
+    setCities((prevCities) =>
+      prevCities.map((city) => (city.id === id ? { ...city, stars } : city))
+    );
+  };
+
+  const renderStars = (id, stars) => {
+    const totalStars = 5;
+    return (
+      <div className="flex justify-start mt-2">
+        {[...Array(totalStars)].map((_, index) => (
+          <span
+            key={index}
+            className={index < stars ? "text-yellow-400" : "text-gray-300"}
+            onClick={() => handleStarClick(id, index + 1)}
+          >
+            ★
+          </span>
+        ))}
+      </div>
+    );
+  };
 
   const handleScroll = (direction) => {
     if (scrollContainerRef.current) {
@@ -12,42 +62,47 @@ export default function ExploreCities() {
 
   return (
     <section className="mb-12">
-            <h2 className="text-start text-2xl font-bold mb-6"><Link className="main hover:text-[#4f9ed2] font-bold " to="/Home/cities">Explore Cities</Link></h2>
+      <h2 className="text-start text-2xl font-bold mb-6">
+        <Link className="main hover:text-[#4f9ed2] font-bold " to="/Home/cities">
+          Explore Cities
+        </Link>
+      </h2>
 
-      <div
-        ref={scrollContainerRef}
-        className="flex space-x-4 overflow-y-auto scrollbar-hide"
-      >
-        {[
-          "Cairo",
-          "North Coast",
-          "Dahab",
-          "Alex",
-          "hhhhhhhhh",
-          "Gaza",
-          "HHHHHHHHHH",
-          "UUUUUUUUUUUU",
-          "oooooooooooo",
-          "YYYYYYYYYYY",
-        ].map((city, index) => (
+      <div ref={scrollContainerRef} className="flex space-x-4 overflow-y-auto scrollbar-hide">
+        {cities.map((city) => (
           <div
-            key={index}
-            className="min-w-[200px] h-40 bg-[url('https://th.bing.com/th/id/OIP.DSPmfqu7bA9qnl-nrZUKMQHaFH?rs=1&pid=ImgDetMain')] rounded-lg flex items-center justify-center font-semibold text-lg relative"
+            key={city.id}
+            className="min-w-[200px] h-40 bg-[url('https://th.bing.com/th/id/OIP.DSPmfqu7bA9qnl-nrZUKMQHaFH?rs=1&pid=ImgDetMain')] rounded-lg flex flex-col items-center justify-between relative"
           >
-            <span className="absolute top-2 right-2 text-red-500 text-2xl">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                className="w-6 h-6"
+            <div className="p-4 flex justify-between w-full">
+              <button
+                className="bg-white p-2 rounded-full shadow-md absolute top-4 right-4"
+                onClick={() => toggleLike(city.id)}
               >
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            </span>
-            {city}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill={city.isLiked ? "red" : "none"}
+                  viewBox="0 0 24 24"
+                  stroke="red"
+                  className="flex w-5 h-5 justify-center"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <h3 className="text-lg font-semibold text-gray-800">{city.name || "Unknown Place"}</h3>
+
+            {renderStars(city.id, city.stars)}
           </div>
         ))}
       </div>
+
       <div className="flex flex-col items-end mt-4">
         <div className="flex space-x-4">
           <button

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+
 const TourGuide = () => {
   const scrollContainerRef = useRef(null);
 
@@ -17,7 +18,14 @@ const TourGuide = () => {
 
   return (
     <section>
-          <h2 className="text-start text-2xl font-bold mb-6"><Link className="main hover:text-[#4f9ed2] font-bold " to="/Home/tour-guide">Tour Guide</Link></h2>
+      <h2 className="text-start text-2xl font-bold mb-6">
+        <Link
+          className="main hover:text-[#4f9ed2] font-bold "
+          to="/Home/tour-guide"
+        >
+          Tour Guide
+        </Link>
+      </h2>
 
       <div
         ref={scrollContainerRef}

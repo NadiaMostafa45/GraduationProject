@@ -3,18 +3,34 @@ import { useState } from "react";
 const ContentChooseYourPlan = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [price, setPrice] = useState(500);
-  const plans = Array(20).fill({
-    id: 1,
-    title: "Egypt Through The Ages",
-    category: "Travel",
-    price: "$500",
-    imgUrl: "https://th.bing.com/th/id/R.b506d477db86338c84a7b5009b536413?rik=KD%2b9Hsg1DXII1g&riu=http%3a%2f%2freachdev.com%2fwp-content%2fuploads%2f2014%2f11%2fplanning-graphic.jpg&ehk=gDP6fugluYn%2bZ49af5p%2fDVAQo8yaTHlaISD%2fz2Y8wRs%3d&risl=&pid=ImgRaw&r=0",
-  });
+  const [plans, setPlans] = useState(
+    Array.from({ length: 20 }, (_, i) => ({
+      id: i + 1,
+      title: "Egypt Through The Ages",
+      category: "Travel",
+      price: Math.floor(Math.random() * (1000 - 100 + 1)) + 100,
+      imgUrl:
+        "https://th.bing.com/th/id/R.b506d477db86338c84a7b5009b536413?rik=KD%2b9Hsg1DXII1g&riu=http%3a%2f%2freachdev.com%2fwp-content%2fuploads%2f2014%2f11%2fplanning-graphic.jpg&ehk=gDP6fugluYn%2bZ49af5p%2fDVAQo8yaTHlaISD%2fz2Y8wRs%3d&risl=&pid=ImgRaw&r=0",
+      isLiked: false,
+    }))
+  );
+
+  const filteredPlans = plans.filter((plan) => plan.price <= price);
+
+  const toggleLike = (id) => {
+    setPlans((prevPlans) =>
+      prevPlans.map((plan) =>
+        plan.id === id ? { ...plan, isLiked: !plan.isLiked } : plan
+      )
+    );
+  };
 
   return (
     <section className="mb-12 p-10">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="main cursor-pointer text-2xl  hover:text-[#4f9ed2] font-bold ">Choose Your Plan</h2>
+        <h2 className="main cursor-pointer text-2xl hover:text-[#4f9ed2] font-bold">
+          Choose Your Plan
+        </h2>
         <div className="flex items-center gap-4">
           <span>Price</span>
           <input
@@ -22,7 +38,7 @@ const ContentChooseYourPlan = () => {
             min="100"
             max="1000"
             value={price}
-            onChange={(e) => setPrice(e.target.value)}
+            onChange={(e) => setPrice(Number(e.target.value))}
             className="cursor-pointer"
           />
           <span>{price}$</span>
@@ -38,28 +54,51 @@ const ContentChooseYourPlan = () => {
         </select>
       </div>
 
-     
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 overflow-y-auto">
-        {plans.map((plan, index) => (
-          <div
-            key={index}
-            className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
-          >
-            <div className="relative">
-              <img
-                src={plan.imgUrl}
-                alt="Plan"
-                className="w-full h-48 object-cover" // تعديل حجم الصورة
-              />
-              <button className="absolute top-2 right-2 text-black text-2xl">❤</button>
+        {filteredPlans.length > 0 ? (
+          filteredPlans.map((plan) => (
+            <div
+              key={plan.id}
+              className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
+            >
+              <div className="relative">
+                <img
+                  src={plan.imgUrl}
+                  alt="Plan"
+                  className="w-full h-48 object-cover"
+                />
+                <button
+                  className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
+                  onClick={() => toggleLike(plan.id)}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill={plan.isLiked ? "red" : "none"}
+                    viewBox="0 0 24 24"
+                    stroke="red"
+                    className="w-6 h-6"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div className="p-4">
+                <h3 className="text-lg font-semibold">{plan.title}</h3>
+                <p className="text-gray-600 text-sm mb-2">🕒 1-Day Plane ✈️ Tour Guide</p>
+                <span className="text-lg font-bold">{plan.price}$</span>
+              </div>
             </div>
-            <div className="p-4">
-              <h3 className="text-lg font-semibold">{plan.title}</h3>
-              <p className="text-gray-600 text-sm mb-2">🕒 1-Day Plane ✈️ Tour Guide</p>
-              <span className="text-lg font-bold">{plan.price}</span>
-            </div>
-          </div>
-        ))}
+          ))
+        ) : (
+          <p className="text-center text-gray-500 col-span-4">
+            No plans available within this price range.
+          </p>
+        )}
       </div>
     </section>
   );
