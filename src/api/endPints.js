@@ -43,9 +43,10 @@ export const DescoverApi = async () => {
   }
 };
 //TourGuide
+
 export const TourGuideApi = async () => {
   try {
-    const response = await axios.get(`/api/HomePage/GetTourGuides`);
+    const response = await axios.get(`/api/GetTourGuides/GetAllTourGuides`);
     console.log("Full API Response:", response); 
     return response.data;
   } catch (error) {

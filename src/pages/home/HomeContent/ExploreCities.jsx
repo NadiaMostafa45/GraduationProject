@@ -39,11 +39,13 @@ export default function ExploreCities() {
   const renderStars = (id, stars) => {
     const totalStars = 5;
     return (
-      <div className="flex justify-start mt-2">
+      <div className="flex space-x-1 mt-2">
         {[...Array(totalStars)].map((_, index) => (
           <span
             key={index}
-            className={index < stars ? "text-yellow-400" : "text-gray-300"}
+            className={`text-lg cursor-pointer transition ${
+              index < stars ? "text-yellow-400" : "text-gray-300 hover:text-yellow-400"
+            }`}
             onClick={() => handleStarClick(id, index + 1)}
           >
             ★
@@ -63,28 +65,30 @@ export default function ExploreCities() {
   return (
     <section className="mb-12">
       <h2 className="text-start text-2xl font-bold mb-6">
-        <Link className="main hover:text-[#4f9ed2] font-bold " to="/Home/cities">
+        <Link className="main hover:text-[#4f9ed2] font-bold" to="/Home/cities">
           Explore Cities
         </Link>
       </h2>
 
-      <div ref={scrollContainerRef} className="flex space-x-4 overflow-y-auto scrollbar-hide">
+      <div ref={scrollContainerRef} className="flex space-x-4 overflow-x-auto scrollbar-hide">
         {cities.map((city) => (
           <div
             key={city.id}
-            className="min-w-[200px] h-40 bg-[url('https://th.bing.com/th/id/OIP.DSPmfqu7bA9qnl-nrZUKMQHaFH?rs=1&pid=ImgDetMain')] rounded-lg flex flex-col items-center justify-between relative"
+            className="min-w-[250px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
           >
-            <div className="p-4 flex justify-between w-full">
-              <button
-                className="bg-white p-2 rounded-full shadow-md absolute top-4 right-4"
-                onClick={() => toggleLike(city.id)}
-              >
+            <div className="relative">
+              <img
+                src="https://th.bing.com/th/id/OIP.DSPmfqu7bA9qnl-nrZUKMQHaFH?rs=1&pid=ImgDetMain"
+                alt={city.name}
+                className="w-full h-40 object-cover"
+              />
+              <button className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md" onClick={() => toggleLike(city.id)}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill={city.isLiked ? "red" : "none"}
                   viewBox="0 0 24 24"
                   stroke="red"
-                  className="flex w-5 h-5 justify-center"
+                  className="w-6 h-6"
                 >
                   <path
                     strokeLinecap="round"
@@ -95,10 +99,10 @@ export default function ExploreCities() {
                 </svg>
               </button>
             </div>
-
-            <h3 className="text-lg font-semibold text-gray-800">{city.name || "Unknown Place"}</h3>
-
-            {renderStars(city.id, city.stars)}
+            <div className="p-4 text-center">
+              <h3 className="text-lg font-semibold text-gray-800">{city.name}</h3>
+              {renderStars(city.id, city.stars)}
+            </div>
           </div>
         ))}
       </div>
@@ -110,14 +114,14 @@ export default function ExploreCities() {
             style={{ boxShadow: "0 4px 6px rgba(70, 160, 219, 0.5)" }}
             onClick={() => handleScroll(-1)}
           >
-            &lt;
+            {"<"}
           </button>
           <button
             className="w-12 h-12 flex justify-center items-center rounded-full bg-[#46a0db] text-white shadow-lg hover:bg-[#275878] transition duration-300"
             style={{ boxShadow: "0 4px 16px rgba(70, 160, 219, 0.5)" }}
             onClick={() => handleScroll(1)}
           >
-            &gt;
+            {">"}
           </button>
         </div>
       </div>

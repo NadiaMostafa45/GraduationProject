@@ -139,7 +139,7 @@ const Discover = () => {
                 <div className="flex items-center justify-between">
                   {renderStars(place.id, place.stars)}
                   <button
-                   className="top-2 right-2 bg-white p-2 rounded-full shadow-md"
+                   className="bg-white p-2 rounded-full shadow-md"
                     onClick={() => toggleLike(place.id)}
                   >
                     <svg

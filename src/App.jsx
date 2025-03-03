@@ -14,6 +14,8 @@ import ContentExploreCities from "./pages/home/ContentExploreCities";
 import ContentChooseYourPlan from "./pages/home/ContentChooseYourPlan";
 import ContentTourGuide from "./pages/home/ContentTourGuide";
 import HomeContent from "./pages/home/HomeContent/HomeContent";
+import ContentHotels from "./pages/home/ContentHotels"
+import ContentRestaurants from "./pages/home/ContentRestaurants";
 function LayoutWithHeaderFooter() {
   return (
     <>
@@ -44,7 +46,9 @@ function App() {
         <Route path="/Home" element={<HomeContent />} />
         <Route path="/Home/discover" element={<ContentDiscover />} />
         <Route path="/Home/cities" element={<ContentExploreCities />} />
+        <Route path="/Home/Hotels" element={<ContentHotels />} />
         <Route path="/Home/plans" element={<ContentChooseYourPlan />} />
+        <Route path="/Home/Restaurants" element={<ContentRestaurants />} />
         <Route path="/Home/tour-guide" element={<ContentTourGuide />} />
       </Route>
     </Routes>
