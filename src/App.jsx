@@ -16,11 +16,25 @@ import ContentTourGuide from "./pages/home/ContentTourGuide";
 import HomeContent from "./pages/home/HomeContent/HomeContent";
 import ContentHotels from "./pages/home/ContentHotels"
 import ContentRestaurants from "./pages/home/ContentRestaurants";
+import Hotels from "./pages/Hotels/Hotel";
+import AnotherHead from "./utils/layout/AnotherHead"
+import TourGuide from "./pages/TourGuide/MainTourGuide";
 function LayoutWithHeaderFooter() {
   return (
     <>
       <Header />
       <main className="mt-20 min-h-[100vh]">
+        <Outlet /> 
+      </main>
+      <Footer />
+    </>
+  );
+}
+function LayoutWithanotherHeaderFooter() {
+  return (
+    <>
+      <AnotherHead/>
+      <main className="min-h-[100vh]">
         <Outlet /> 
       </main>
       <Footer />
@@ -50,7 +64,14 @@ function App() {
         <Route path="/Home/plans" element={<ContentChooseYourPlan />} />
         <Route path="/Home/Restaurants" element={<ContentRestaurants />} />
         <Route path="/Home/tour-guide" element={<ContentTourGuide />} />
+        
       </Route>
+        <Route element={<LayoutWithanotherHeaderFooter />}>
+       
+        <Route path="/Home/MainHotel" element={<Hotels/>}/>
+        <Route path="/Home/MainTourGuide" element={<TourGuide/>}/>
+      </Route>
+    
     </Routes>
   );
 }

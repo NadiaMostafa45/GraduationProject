@@ -6,10 +6,10 @@ const Header = () => {
   const navigate = useNavigate();
   const [showLogout, setShowLogout] = useState(false);
 
-  // جلب بيانات المستخدم من localStorage
+
   const user = JSON.parse(localStorage.getItem("user"));
 
-  // دالة تسجيل الخروج
+ 
   const handleLogout = () => {
     localStorage.removeItem("user");
     navigate("/");
@@ -21,7 +21,7 @@ const Header = () => {
         {/* Logo */}
         <div className="flex items-center gap-4 text-[#4f9ed2] font-bold text-lg">
           <img src={Logo} alt="Logo" className="w-16 h-16" />
-          <span>Guide To Egypt</span>
+          <span>R7alah</span>
         </div>
 
         {/* Navigation */}
