@@ -1,50 +1,27 @@
-import { useState, useEffect } from "react";
-import { DescoverApi } from "../../api/endPints";
+import { useState } from "react";
+import { usePlaces } from "../../api/endPints"
 
 const ContentDiscover = () => {
-  const [places, setPlaces] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { data = [], isLoading, error } = usePlaces();
+
   const [searchTerm, setSearchTerm] = useState("");
   const [likedPlaces, setLikedPlaces] = useState({});
   const [ratings, setRatings] = useState({});
 
-  useEffect(() => {
-    const fetchPlaces = async () => {
-      try {
-        const data = await DescoverApi();
-        console.log("Fetched places data:", data.places);
+  const baseUrl = "http://localhost:5200";
 
-        if (data && Array.isArray(data.places)) {
-          const baseUrl = "http://localhost:5185";
-
-          const cleanedData = data.places.map((place) => ({
-            id: place.id || Math.random().toString(36).substr(2, 9),
-            name: place.name?.replace(/\\|"/g, "") || "Unknown Place",
-            type: place.type?.replace(/\\|"/g, "") || "Unknown Type",
-            location: place.location?.replace(/\\|"/g, "") || "Unknown Location",
-            rating: place.rating || 0,
-            thumbnailUrl: place.thumbnailUrl
-              ? place.thumbnailUrl.startsWith("http")
-                ? place.thumbnailUrl
-                : `${baseUrl}${place.thumbnailUrl}`
-              : "/default-image.png",
-          }));
-
-          setPlaces(cleanedData);
-        } else {
-          setPlaces([]);
-        }
-      } catch (err) {
-        console.error("Error fetching places:", err);
-        setError(err.message || "Something went wrong!");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPlaces();
-  }, []);
+  const cleanedPlaces = data.map((place) => ({
+    id: place.id || Math.random().toString(36).substr(2, 9),
+    name: place.name?.replace(/\\|"/g, "") || "Unknown Place",
+    type: place.type?.replace(/\\|"/g, "") || "Unknown Type",
+    location: place.location?.replace(/\\|"/g, "") || "Unknown Location",
+    rating: place.rating || 0,
+    thumbnailUrl: place.thumbnailUrl?.startsWith("http")
+      ? place.thumbnailUrl
+      : `${baseUrl}${place.thumbnailUrl}` || "/default-image.png",
+    latitude: place.latitude,
+    longitude: place.longitude,
+  }));
 
   const toggleLike = (id) => {
     setLikedPlaces((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -55,14 +32,15 @@ const ContentDiscover = () => {
   };
 
   const renderStars = (id, stars) => {
-    const totalStars = 5;
     return (
-      <div className="flex">
-        {[...Array(totalStars)].map((_, index) => (
+      <div className="flex gap-1">
+        {[...Array(5)].map((_, index) => (
           <span
             key={index}
-            className={`cursor-pointer ${index < (ratings[id] || stars) ? "text-yellow-400" : "text-gray-300"}`}
             onClick={() => handleStarClick(id, index + 1)}
+            className={`cursor-pointer text-xl transition ${
+              index < (ratings[id] || stars) ? "text-yellow-400" : "text-gray-300"
+            }`}
           >
             ★
           </span>
@@ -71,14 +49,14 @@ const ContentDiscover = () => {
     );
   };
 
-  const filteredItems = places.filter((item) =>
+  const filteredItems = cleanedPlaces.filter((item) =>
     item.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
     <section className="mb-12 p-10">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="main cursor-pointer text-2xl hover:text-[#4f9ed2] font-bold">
+        <h2 className="main text-2xl font-bold hover:text-[#4f9ed2] cursor-pointer">
           Discover
         </h2>
         <input
@@ -90,68 +68,74 @@ const ContentDiscover = () => {
         />
       </div>
 
-      {loading ? (
+      {isLoading ? (
         <p className="text-center">Loading...</p>
       ) : error ? (
-        <p className="text-center text-red-500">{error}</p>
+        <p className="text-center text-red-500">{error.message}</p>
       ) : filteredItems.length === 0 ? (
         <p className="text-center text-gray-500">No places found.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="min-w-[150px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 hover:scale-105"
+              className="bg-white rounded-xl shadow-md hover:shadow-xl transform hover:scale-105 transition duration-300 overflow-hidden"
             >
               <div className="relative">
                 <img
                   src={item.thumbnailUrl}
                   alt={item.name}
+                  onError={(e) => {
+                    e.target.src = "/default-image.png";
+                  }}
                   className="w-full h-40 object-cover"
                 />
-                <p className="absolute bottom-2 left-2 text-white px-3 py-1 rounded text-sm flex items-center space-x-2">
+                <a
+                  href={`https://www.google.com/maps?q=${item.latitude},${item.longitude}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-2 left-2 text-white bg-black bg-opacity-50 px-3 py-1 rounded text-sm flex items-center gap-1 hover:text-blue-300"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
+                    className="w-4 h-4"
+                    fill="none"
                     viewBox="0 0 24 24"
-                    width="1em"
-                    height="1em"
+                    stroke="white"
                   >
                     <path
-                      fill="white"
-                      fillRule="evenodd"
-                      d="M11.906 1.994a8 8 0 0 1 8.09 8.421a8 8 0 0 1-1.297 3.957a1 1 0 0 1-.133.204l-.108.129q-.268.365-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18 18 0 0 1-.309-.38l-.133-.163a1 1 0 0 1-.13-.202a7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0a3 3 0 0 1 5.999 0"
-                      clipRule="evenodd"
-                    ></path>
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M12 11c1.104 0 2-.896 2-2s-.896-2-2-2-2 .896-2 2 .896 2 2 2z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M12 2C8.134 2 5 5.134 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7z"
+                    />
                   </svg>
-                  <span className="text-sm">{item.location}</span>
-                </p>
+                  {item.location}
+                </a>
               </div>
+
               <div className="p-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between mb-2">
                   {renderStars(item.id, item.rating)}
                   <button
-                    className="bg-white w-10 h-10 rounded-full"
+                    className="w-9 h-9 flex items-center justify-center text-xl bg-white p-2 rounded-full shadow-md"
                     onClick={() => toggleLike(item.id)}
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill={likedPlaces[item.id] ? "red" : "none"}
-                      viewBox="0 0 24 24"
-                      stroke="red"
-                      className="flex w-5 h-5 justify-center"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                      />
-                    </svg>
+                    <span className={likedPlaces[item.id] ? "text-red-500" : "text-gray-400"}>
+                      ♥
+                    </span>
                   </button>
                 </div>
-                <h3 className="text-lg font-semibold text-gray-800 text-center">
+                <h3 className="text-lg font-semibold text-center text-gray-800">
                   {item.name}
                 </h3>
+                <p className="text-center text-sm text-gray-500">{item.type}</p>
               </div>
             </div>
           ))}

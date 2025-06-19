@@ -1,79 +1,89 @@
 import { useState } from "react";
+import { useRestaurants } from "../../api/endPints";
 
-const  ContentRestaurants = () => {
+const ContentRestaurants = () => {
+  const { data, isLoading, error } = useRestaurants();
   const [searchTerm, setSearchTerm] = useState("");
   const [price, setPrice] = useState(500);
-  const [plans, setPlans] = useState(
-    Array.from({ length: 20 }, (_, i) => ({
-      id: i + 1,
-      title: "Egypt Through The Ages",
-      category: "Travel",
-      price: Math.floor(Math.random() * (1000 - 100 + 1)) + 100,
-      imgUrl:
-
-"https://th.bing.com/th/id/OIP.Vkt8aCQlUwtmQ03vl7h1JgHaFj?rs=1&pid=ImgDetMain",      isLiked: false,
-    }))
-  );
-
-  const filteredPlans = plans.filter((plan) => plan.price <= price);
+  const [likes, setLikes] = useState({}); // { id: true/false }
 
   const toggleLike = (id) => {
-    setPlans((prevPlans) =>
-      prevPlans.map((plan) =>
-        plan.id === id ? { ...plan, isLiked: !plan.isLiked } : plan
-      )
-    );
+    setLikes((prev) => ({ ...prev, [id]: !prev[id] }));
   };
+
+  // Get maximum price for slider
+  const maxPrice = Math.max(...(data?.map((r) => r.averagePrice) ?? [1000]));
+
+  // Apply filters
+  const filteredData = data
+    ?.filter((restaurant) => restaurant.averagePrice <= price)
+    ?.filter((restaurant) =>
+      searchTerm ? restaurant.cuisine.toLowerCase() === searchTerm.toLowerCase() : true
+    );
+
+  // Cuisine options manually defined
+  const cuisineOptions = ["Egyptian", "Fast Food", "Italian", "Asian", "Grill"];
+
+  if (isLoading) return <p className="text-center">Loading...</p>;
+  if (error) return <p className="text-center text-red-500">Error: {error.message}</p>;
 
   return (
     <section className="mb-12 p-10">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <h2 className="main cursor-pointer text-2xl hover:text-[#4f9ed2] font-bold">
           Choose Your Restaurants
         </h2>
+
+        {/* Filter: Price */}
         <div className="flex items-center gap-4">
           <span>Price</span>
           <input
             type="range"
-            min="100"
-            max="1000"
+            min="0"
+            max={maxPrice}
             value={price}
             onChange={(e) => setPrice(Number(e.target.value))}
             className="cursor-pointer"
           />
           <span>{price}$</span>
         </div>
+
+        {/* Filter: Cuisine */}
         <select
           className="border rounded-lg p-2"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         >
-          <option value="">Category</option>
-          <option value="Travel">Travel</option>
-          <option value="Luxury">Luxury</option>
+          <option value="">All Cuisines</option>
+          {cuisineOptions.map((type) => (
+            <option key={type} value={type}>
+              {type}
+            </option>
+          ))}
         </select>
       </div>
 
+      {/* Restaurant Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 overflow-y-auto">
-        {filteredPlans.length > 0 ? (
-          filteredPlans.map((plan) => (
+        {filteredData && filteredData.length > 0 ? (
+          filteredData.map((restaurant) => (
             <div
-              key={plan.id}
+              key={restaurant.id}
               className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
             >
               <div className="relative">
                 <img
-                  src={plan.imgUrl}
-                  alt="Plan"
+                  src={`http://localhost:5200${restaurant.thumbnailUrl}`}
+                  alt={restaurant.name}
                   className="w-full h-48 object-cover"
                 />
                 <button
                   className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
-                  onClick={() => toggleLike(plan.id)}
+                  onClick={() => toggleLike(restaurant.id)}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    fill={plan.isLiked ? "red" : "none"}
+                    fill={likes[restaurant.id] ? "red" : "none"}
                     viewBox="0 0 24 24"
                     stroke="red"
                     className="w-6 h-6"
@@ -82,21 +92,25 @@ const  ContentRestaurants = () => {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth="2"
-                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 
+                         2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 
+                         4.5 2.09C13.09 3.81 14.76 3 16.5 3 
+                         19.58 3 22 5.42 22 8.5c0 3.78-3.4 
+                         6.86-8.55 11.54L12 21.35z"
                     />
                   </svg>
                 </button>
               </div>
               <div className="p-4">
-                <h3 className="text-lg font-semibold">{plan.title}</h3>
-               
-                <span className="text-lg font-bold">{plan.price}$</span>
+                <h3 className="text-lg font-semibold">{restaurant.name}</h3>
+                <p className="text-sm text-gray-600 mb-2">{restaurant.cuisine}</p>
+                <span className="text-lg font-bold">{restaurant.averagePrice}$</span>
               </div>
             </div>
           ))
         ) : (
           <p className="text-center text-gray-500 col-span-4">
-            No plans available within this price range.
+            No restaurants available within this price range.
           </p>
         )}
       </div>

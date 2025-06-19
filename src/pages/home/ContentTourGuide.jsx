@@ -1,29 +1,22 @@
 import { useState } from "react";
+import { useTourGuides } from "../../api/endPints"
 
 const ContentTourGuide = () => {
-  const [searchTerm, setSearchTerm] = useState(""); // لتخزين كلمة البحث
-  const guides = [
-    { id: 1, name: "Ahmed Fathy", languages: "English, Japanese" },
-    { id: 2, name: "Sara Mohamed", languages: "Arabic, French" },
-    { id: 3, name: "John Smith", languages: "English, German" },
-    { id: 4, name: "Miyuki Tanaka", languages: "Japanese, English" },
-    { id: 5, name: "Fatima Zahra", languages: "Arabic, Spanish" },
-    { id: 6, name: "Ali Ahmed", languages: "English, Arabic" },
-  
-  ];
+  const { data: Tour = [], isLoading, error } = useTourGuides();
+  const [searchTerm, setSearchTerm] = useState("");
 
-  
-  const filteredGuides = guides.filter(
-    (guide) =>
-      guide.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      guide.languages.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredGuides = Tour.filter((guide) =>
+    `${guide.firstName} ${guide.lastName}`.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    guide.languages?.join(", ").toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  if (isLoading) return <p>Loading tour guides...</p>;
+  if (error) return <p>Error: {error.message || "Error loading data."}</p>;
 
   return (
     <section className="pl-12 pr-12 pb-12">
-    
       <div className="flex justify-between items-center mb-6">
-        <h2 className="main cursor-pointer text-2xl  hover:text-[#4f9ed2] font-bold">All Tour Guides</h2>
+        <h2 className="main cursor-pointer text-2xl hover:text-[#4f9ed2] font-bold">All Tour Guides</h2>
         <input
           type="text"
           placeholder="Search for a guide or language..."
@@ -41,20 +34,18 @@ const ContentTourGuide = () => {
               className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
             >
               <div className="relative">
-                {/* الصورة */}
                 <img
-                  src="https://th.bing.com/th/id/OIP.SA2EuMQ9Y3_aGhhURlHLWAHaHL?rs=1&pid=ImgDetMain"
-                  alt="Guide"
+                  src={`http://localhost:5200${guide.profilePictureUrl}`}
+                  alt={`${guide.firstName} ${guide.lastName}`}
                   className="w-full h-48 object-cover"
                 />
-                {/* السعر فوق الصورة */}
                 <span className="absolute bottom-0 right-0 bg-[#162c58] text-white px-3 py-1 rounded text-sm font-semibold">
-                  500 EGP/Hr
+                  {guide.hourlyRate } EGP/Hr
                 </span>
               </div>
               <div className="p-4">
                 <h3 className="flex text-start text-lg font-semibold text-gray-800">
-                  {guide.name}
+                  {guide.firstName} {guide.lastName}
                 </h3>
                 <p className="text-gray-600 text-sm mb-2 flex items-center">
                   <svg
@@ -68,9 +59,9 @@ const ContentTourGuide = () => {
                       fillRule="evenodd"
                       d="M11 5a.75.75 0 0 1 .688.452l3.25 7.5a.75.75 0 1 1-1.376.596L12.89 12H9.109l-.67 1.548a.75.75 0 1 1-1.377-.596l3.25-7.5A.75.75 0 0 1 11 5m-1.24 5.5h2.48L11 7.636zM5 1a.75.75 0 0 1 .75.75v1.261a25 25 0 0 1 2.598.211a.75.75 0 1 1-.2 1.487q-.33-.045-.662-.08A13 13 0 0 1 5.92 8.058q.356.456.752.873a.75.75 0 0 1-1.086 1.035A13 13 0 0 1 5 9.307a13 13 0 0 1-2.841 2.546a.75.75 0 0 1-.827-1.251A11.6 11.6 0 0 0 4.08 8.057a13 13 0 0 1-.554-.938a.75.75 0 1 1 1.323-.707l.15.271c.388-.68.708-1.405.952-2.164a24 24 0 0 0-4.1.19a.75.75 0 0 1-.2-1.487q1.28-.171 2.598-.211V1.75A.75.75 0 0 1 5 1"
                       clipRule="evenodd"
-                    ></path>
+                    />
                   </svg>
-                  {guide.languages}
+                  {guide.languages?.join(", ")}
                 </p>
               </div>
             </div>

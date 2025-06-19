@@ -1,176 +1,210 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import Logo from "../../assets/Logo.jpg";
-import BackgroundVideo from "../../assets/BackgroundVideo.mp4";
+import { useEffect, useState, useRef } from "react";
+import { DescoverApi } from "../../../api/endPints";
+import { Link } from "react-router-dom";
 
-export default function SignUp() {
-  const [FirstName, setFirstName] = useState("");
-  const [LastName, setLastName] = useState("");
-  const [Age, setAge] = useState("");
-  const [Gender, setGender] = useState("");
-  const [Email, setEmail] = useState("");
-  const [Password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [image, setImage] = useState(null); 
-  const navigate = useNavigate();
+const Discover = () => {
+  const [places, setPlaces] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const scrollContainerRef = useRef(null);
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0]; 
-    if (file) {
-      setImage(file);
-    }
+  useEffect(() => {
+    const fetchPlaces = async () => {
+      try {
+        const data = await DescoverApi();
+        if (data && Array.isArray(data)) {
+          const baseUrl = "http://localhost:5201";
+
+          const cleanedData = data.map((place) => ({
+            id: place.id,
+            name: place.name?.replace(/\\|"/g, "") || "Unknown Place",
+            type: place.type?.replace(/\\|"/g, "") || "Unknown Type",
+            location:
+              place.location?.replace(/\\|"/g, "") || "Unknown Location",
+            stars: place.stars || 0,
+            thumbnailUrl: place.thumbnailUrl
+              ? place.thumbnailUrl.startsWith("http")
+                ? place.thumbnailUrl
+                : `${baseUrl}${place.thumbnailUrl}`
+              : "/default-image.png",
+            isLiked: place.isLiked || false,
+          }));
+
+          setPlaces(cleanedData);
+        } else {
+          setPlaces([]);
+        }
+      } catch (err) {
+        setError(err.message || "Something went wrong!");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPlaces();
+  }, []);
+
+  const toggleLike = (id) => {
+    setPlaces((prevPlaces) =>
+      prevPlaces.map((place) =>
+        place.id === id ? { ...place, isLiked: !place.isLiked } : place
+      )
+    );
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-    
-      if (!image) {
-        setMessage("Please upload a profile picture.");
-        return;
-      }
+  const handleStarClick = (id, stars) => {
+    setPlaces((prevPlaces) =>
+      prevPlaces.map((place) => (place.id === id ? { ...place, stars } : place))
+    );
+  };
 
-      const formData = new FormData();
-      formData.append("firstName", FirstName);
-      formData.append("lastName", LastName);
-      formData.append("age", Age);
-      formData.append("gender", Gender);
-      formData.append("email", Email);
-      formData.append("password", Password);
-      formData.append("profileImage", image);
+  const renderStars = (id, stars) => {
+    const totalStars = 5;
+    return (
+      <div className="flex">
+        {[...Array(totalStars)].map((_, index) => (
+          <span
+            key={index}
+            className={index < stars ? "text-yellow-400" : "text-gray-300"}
+            onClick={() => handleStarClick(id, index + 1)}
+          >
+            ★
+          </span>
+        ))}
+      </div>
+    );
+  };
 
-      console.log("Form Data Submitted:", formData);
-
-      setMessage("Signup successful!");
-      navigate("/");
-    } catch (error) {
-      setMessage(error.message || "Signup failed");
+  const handleScroll = (direction) => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 200;
+      scrollContainerRef.current.scrollLeft += direction * scrollAmount;
     }
   };
 
   return (
-    <div className="relative flex justify-center items-center min-h-screen">
-      <video
-        className="absolute top-0 left-0 w-full h-screen object-cover -z-10"
-        autoPlay
-        loop
-        muted
-      >
-        <source src={BackgroundVideo} type="video/mp4" />
-      </video>
+    <section className="mb-12 cursor-pointer">
+      <h2 className="text-start text-2xl font-bold mb-6">
+        <Link
+          className="main hover:text-[#4f9ed2] font-bold"
+          to="/Home/discover"
+        >
+          Discover
+        </Link>
+      </h2>
 
-      <div className="absolute top-6 left-6 flex items-center gap-3">
-        <img src={Logo} alt="Logo" className="w-8 h-8" />
-        <h1 className="text-3xl font-bold text-white">Guide To Egypt</h1>
-      </div>
-
-      <div className="bg-white bg-opacity-25 backdrop-blur-lg shadow-lg rounded-xl p-8 md:p-10 flex flex-col items-center w-full max-w-lg">
-        <h2 className="text-4xl font-bold text-white mb-3 text-center">
-          Sign Up
-        </h2>
-        <p className="text-gray-200 text-center mb-5 text-lg">
-          Create your account now
-        </p>
-
-        <form className="w-full" onSubmit={handleSubmit}>
-          <div className="mb-5 flex items-center gap-6">
-           
-            <div className="bg-white rounded-full w-16 h-16 overflow-hidden">
-              {image && (
-                <img
-                  src={URL.createObjectURL(image)}
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                />
-              )}
-            </div>
-
-          
-            <div className="relative border border-gray-300 rounded-lg  bg-opacity-80 cursor-pointer bg-[#46a0db]">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                required
-                className="w-full h-full opacity-0 absolute top-0 left-0 cursor-pointer"
-              />
-              <div className="flex px-4 py-3 rounded-full text-white text-center justify-center h-10 hover:bg-[#3694c7]">Upload Photo</div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-            <input
-              type="text"
-              value={FirstName}
-              onChange={(e) => setFirstName(e.target.value)}
-              required
-              placeholder="First Name"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
-            />
-            <input
-              type="text"
-              value={LastName}
-              onChange={(e) => setLastName(e.target.value)}
-              required
-              placeholder="Last Name"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-            <input
-              type="number"
-              value={Age}
-              onChange={(e) => setAge(e.target.value)}
-              required
-              placeholder="Age"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
-            />
-            <select
-              value={Gender}
-              onChange={(e) => setGender(e.target.value)}
-              required
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
+      {loading ? (
+        <p>Loading...</p>
+      ) : error ? (
+        <p className="text-red-500">{error}</p>
+      ) : places.length > 0 ? (
+        <div
+          ref={scrollContainerRef}
+          className="flex space-x-4 overflow-y-auto scrollbar-hide"
+        >
+          {places.map((place) => (
+            <div
+              key={place.id}
+              className="min-w-[200px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
             >
-              <option value="" disabled>
-                Gender
-              </option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
+              <div className="relative">
+                <img
+                  src={place.thumbnailUrl}
+                  alt={place.name || "Place"}
+                  className="w-full h-48 object-cover"
+                  onError={(e) => {
+                    e.target.src = "/default-image.png";
+                  }}
+                />
+                <p className="absolute bottom-2 left-2 text-white px-3 py-1 rounded text-lg flex items-center space-x-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    height="1em"
+                  >
+                    <path
+                      fill="white"
+                      fillRule="evenodd"
+                      d="M11.906 1.994a8 8 0 0 1 8.09 8.421a8 8 0 0 1-1.297 3.957a1 1 0 0 1-.133.204l-.108.129q-.268.365-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18 18 0 0 1-.309-.38l-.133-.163a1 1 0 0 1-.13-.202a7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0a3 3 0 0 1 5.999 0"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                  <span className="text-lg">
+                    {place.location || "Unknown Location"}
+                  </span>
+                </p>
+              </div>
+              <div className="p-4">
+                <div className="flex items-center justify-between">
+                  {renderStars(place.id, place.stars)}
+                  <button
+                   className="bg-white p-2 rounded-full shadow-md"
+                    onClick={() => toggleLike(place.id)}
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill={place.isLiked ? "red" : "none"}
+                      viewBox="0 0 24 24"
+                      stroke="red"
+                      className="flex w-5 h-5 justify-center"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <h3 className="text-lg font-semibold text-gray-800">
+                  {place.name || "Unknown Place"}
+                </h3>
+                <p className="absolute bottom-2 left-2 text-white px-3 py-1 rounded text-lg flex items-center space-x-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    height="1em"
+                  >
+                    <path
+                      fill="white"
+                      fillRule="evenodd"
+                      d="M11.906 1.994a8 8 0 0 1 8.09 8.421a8 8 0 0 1-1.297 3.957a1 1 0 0 1-.133.204l-.108.129q-.268.365-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18 18 0 0 1-.309-.38l-.133-.163a1 1 0 0 1-.13-.202a7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0a3 3 0 0 1 5.999 0"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                  <span className="text-lg">
+                    {place.location || "Unknown Location"}
+                  </span>
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-gray-500">No places available.</p>
+      )}
 
-          <input
-            type="email"
-            value={Email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            placeholder="Email"
-            className="w-full px-4 py-3 mb-5 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
-          />
-          <input
-            type="password"
-            value={Password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            placeholder="Password"
-            className="w-full px-4 py-3 mb-5 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
-          />
-
+      <div className="flex flex-col items-end mt-4">
+        <div className="flex space-x-4">
           <button
-            type="submit"
-            className="w-full rounded-full bg-[#46a0db] text-white py-4 shadow-md hover:bg-[#3694c7] transition text-lg"
+            className="w-12 h-12 flex justify-center items-center rounded-full border-2 bg-white border-blue-500 text-[#46a0db] shadow-lg hover:bg-blue-100 transition duration-300"
+            onClick={() => handleScroll(-1)}
           >
-            Sign up
+            &lt;
           </button>
-
-          {message && <p className="mt-3 text-center text-white">{message}</p>}
-        </form>
-        <div className="flex">
-       <span className="text-white text-lg">Want to be a Tour Guide? </span> <a href="SignUpTour" className=" text-[#cce7ff] hover:underline">Sign Up</a>
+          <button
+            className="w-12 h-12 flex justify-center items-center rounded-full bg-[#46a0db] text-white shadow-lg hover:bg-[#275878] transition duration-300"
+            onClick={() => handleScroll(1)}
+          >
+            &gt;
+          </button>
         </div>
       </div>
-    </div>
+    </section>
   );
-}
+};
+
+export default Discover;

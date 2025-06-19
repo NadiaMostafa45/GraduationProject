@@ -2,7 +2,6 @@ import "./App.css";
 import "./index.css";
 import { Routes, Route, Outlet } from "react-router-dom";
 import Login from "./pages/login/Login";
-
 import SignUp from "./pages/signup/SignUpTour";
 import ForgetPassward from "./pages/verification/ForgetPassward";
 import CreateNewPassward from "./pages/verification/CreateNewPassward";
@@ -19,6 +18,7 @@ import ContentRestaurants from "./pages/home/ContentRestaurants";
 import Hotels from "./pages/Hotels/Hotel";
 import AnotherHead from "./utils/layout/AnotherHead"
 import TourGuide from "./pages/TourGuide/MainTourGuide";
+
 function LayoutWithHeaderFooter() {
   return (
     <>
@@ -43,14 +43,15 @@ function LayoutWithanotherHeaderFooter() {
 }
 
 function App() {
-  console.log("App Loaded");
+
 
   return (
+
     <Routes>
     
       <Route path="/" element={<Login />} />
      
-      <Route path="SignUp" element={<SignUp />} />
+      <Route path="SignUp" element={<SignUp />} /> 
       <Route path="ForgetPassward" element={<ForgetPassward />} />
       <Route path="CreateNewPassward" element={<CreateNewPassward />} />
       <Route path="Verify" element={<VerificationPage />} />
@@ -73,6 +74,7 @@ function App() {
       </Route>
     
     </Routes>
+  
   );
 }
 

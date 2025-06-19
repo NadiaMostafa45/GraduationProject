@@ -1,29 +1,28 @@
 import { useState } from "react";
+import { usePlans } from "../../api/endPints";
 
 const ContentChooseYourPlan = () => {
-  const [searchTerm, setSearchTerm] = useState("");
+  const { data = [], isLoading, error } = usePlans(); // fallback to empty array
+
   const [price, setPrice] = useState(500);
-  const [plans, setPlans] = useState(
-    Array.from({ length: 20 }, (_, i) => ({
-      id: i + 1,
-      title: "Egypt Through The Ages",
-      category: "Travel",
-      price: Math.floor(Math.random() * (1000 - 100 + 1)) + 100,
-      imgUrl:
-        "https://th.bing.com/th/id/R.b506d477db86338c84a7b5009b536413?rik=KD%2b9Hsg1DXII1g&riu=http%3a%2f%2freachdev.com%2fwp-content%2fuploads%2f2014%2f11%2fplanning-graphic.jpg&ehk=gDP6fugluYn%2bZ49af5p%2fDVAQo8yaTHlaISD%2fz2Y8wRs%3d&risl=&pid=ImgRaw&r=0",
-      isLiked: false,
-    }))
-  );
+  const [searchTerm, setSearchTerm] = useState("");
+  const [likedPlans, setLikedPlans] = useState([]);
 
-  const filteredPlans = plans.filter((plan) => plan.price <= price);
+  if (isLoading) return <p className="text-center">Loading...</p>;
+  if (error) return <p className="text-center text-red-500">Error: {error.message}</p>;
 
+  // Toggle like
   const toggleLike = (id) => {
-    setPlans((prevPlans) =>
-      prevPlans.map((plan) =>
-        plan.id === id ? { ...plan, isLiked: !plan.isLiked } : plan
-      )
+    setLikedPlans((prev) =>
+      prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id]
     );
   };
+
+  const filteredPlans = data.filter((plan) => {
+    const matchesCategory = searchTerm === "" || plan.category === searchTerm;
+    const matchesPrice = plan.price <= price;
+    return matchesCategory && matchesPrice;
+  });
 
   return (
     <section className="mb-12 p-10">
@@ -63,8 +62,8 @@ const ContentChooseYourPlan = () => {
             >
               <div className="relative">
                 <img
-                  src={plan.imgUrl}
-                  alt="Plan"
+                  src={`http://localhost:5200${plan.thumbnailUrl}`}
+                  alt={plan.title}
                   className="w-full h-48 object-cover"
                 />
                 <button
@@ -73,7 +72,7 @@ const ContentChooseYourPlan = () => {
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    fill={plan.isLiked ? "red" : "none"}
+                    fill={likedPlans.includes(plan.id) ? "red" : "none"}
                     viewBox="0 0 24 24"
                     stroke="red"
                     className="w-6 h-6"
@@ -89,7 +88,9 @@ const ContentChooseYourPlan = () => {
               </div>
               <div className="p-4">
                 <h3 className="text-lg font-semibold">{plan.title}</h3>
-                <p className="text-gray-600 text-sm mb-2">🕒 1-Day Plane ✈️ Tour Guide</p>
+                <p className="text-gray-600 text-sm mb-2">
+                  🕒{plan.days}-Days  TourGuide {plan.tourGuideName}
+                </p>
                 <span className="text-lg font-bold">{plan.price}$</span>
               </div>
             </div>

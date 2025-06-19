@@ -1,15 +1,24 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useRestaurants } from "../../../api/endPints";
 
 const Restaurants = () => {
+  const { data, isLoading, error } = useRestaurants();
   const scrollContainerRef = useRef(null);
-  const [plans, setPlans] = useState(
-    Array.from({ length: 15 }, (_, index) => ({
-      id: index + 1,
-      isLiked: false,
-      stars: 0,
-    }))
-  );
+  const [restaurants, setRestaurants] = useState([]);
+
+  useEffect(() => {
+    if (data) {
+      const enrichedData = data.map((item, index) => ({
+        ...item,
+        id: item.id || index + 1,
+        isLiked: false,
+        stars: 0,
+        thumbnailUrl: `http://localhost:5200${item.thumbnailUrl || ""}`,
+      }));
+      setRestaurants(enrichedData);
+    }
+  }, [data]);
 
   const handleScroll = (direction) => {
     if (scrollContainerRef.current) {
@@ -19,24 +28,23 @@ const Restaurants = () => {
   };
 
   const toggleLike = (id) => {
-    setPlans((prevPlans) =>
-      prevPlans.map((plan) =>
-        plan.id === id ? { ...plan, isLiked: !plan.isLiked } : plan
+    setRestaurants((prev) =>
+      prev.map((rest) =>
+        rest.id === id ? { ...rest, isLiked: !rest.isLiked } : rest
       )
     );
   };
 
   const handleStarClick = (id, stars) => {
-    setPlans((prevPlans) =>
-      prevPlans.map((plan) => (plan.id === id ? { ...plan, stars } : plan))
+    setRestaurants((prev) =>
+      prev.map((rest) => (rest.id === id ? { ...rest, stars } : rest))
     );
   };
 
   const renderStars = (id, stars) => {
-    const totalStars = 5;
     return (
       <div className="flex">
-        {[...Array(totalStars)].map((_, index) => (
+        {[...Array(5)].map((_, index) => (
           <span
             key={index}
             className={index < stars ? "text-yellow-400" : "text-gray-300"}
@@ -50,11 +58,14 @@ const Restaurants = () => {
     );
   };
 
+  if (isLoading) return <p>Loading restaurants...</p>;
+  if (error) return <p>Error: {error.message || "Error loading restaurants."}</p>;
+
   return (
     <section className="mb-12">
       <h2 className="text-start text-2xl font-bold mb-6">
-        <Link className="main hover:text-[#4f9ed2] font-bold " to="/Home/Restaurants">
-        Restaurants
+        <Link className="main hover:text-[#4f9ed2] font-bold" to="/Home/Restaurants">
+          Restaurants
         </Link>
       </h2>
 
@@ -62,24 +73,27 @@ const Restaurants = () => {
         ref={scrollContainerRef}
         className="flex space-x-4 overflow-x-auto scrollbar-hide"
       >
-        {plans.map((plan) => (
+        {restaurants.map((restaurant) => (
           <div
-            key={plan.id}
+            key={restaurant.id}
             className="min-w-[300px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
           >
             <div className="relative">
               <img
-                src="https://th.bing.com/th/id/OIP.Vkt8aCQlUwtmQ03vl7h1JgHaFj?rs=1&pid=ImgDetMain"
-                alt="Plan"
+                src={
+                  restaurant.thumbnailUrl ||
+                  "https://th.bing.com/th/id/OIP.Vkt8aCQlUwtmQ03vl7h1JgHaFj?rs=1&pid=ImgDetMain"
+                }
+                alt={restaurant.name || "Restaurant"}
                 className="w-full h-48 object-cover"
               />
               <button
                 className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
-                onClick={() => toggleLike(plan.id)}
+                onClick={() => toggleLike(restaurant.id)}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  fill={plan.isLiked ? "red" : "none"}
+                  fill={restaurant.isLiked ? "red" : "none"}
                   viewBox="0 0 24 24"
                   stroke="red"
                   className="w-6 h-6"
@@ -88,17 +102,22 @@ const Restaurants = () => {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="2"
-                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                       2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 
+                       3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 
+                       3.78-3.4 6.86-8.55 11.54L12 21.35z"
                   />
                 </svg>
               </button>
             </div>
             <div className="p-4">
               <h3 className="text-lg font-semibold text-gray-800">
-              Restaurants{plan.id}
+                {restaurant.name || `Restaurant ${restaurant.id}`}
               </h3>
-              <p className="text-gray-600 text-sm mb-2">An amazing experience.</p>
-              {renderStars(plan.id, plan.stars)}
+              <p className="text-gray-600 text-sm mb-2">
+                {restaurant.description || "An amazing experience."}
+              </p>
+              {renderStars(restaurant.id, restaurant.stars)}
             </div>
           </div>
         ))}

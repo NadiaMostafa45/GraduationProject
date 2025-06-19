@@ -1,32 +1,25 @@
 import { useState } from "react";
+import { useCities } from "../../api/endPints";
 
 const ContentExploreCities = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [likedCities, setLikedCities] = useState({});
 
-  const cities = [
-    "Cairo",
-    "North Coast",
-    "Dahab",
-    "Alex",
-    "Gaza",
-    "Aswan",
-    "Luxor",
-    "Hurghada",
-    "Sharm El Sheikh",
-    "Marsa Alam",
-  ];
+  const { data, isLoading, error } = useCities();
 
-  const toggleLike = (city) => {
+  if (isLoading) return <p>Loading cities...</p>;
+  if (error) return <p>Error: {error.message || "Error loading cities."}</p>;
+
+  const filteredCities = data?.filter((city) =>
+    city.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const toggleLike = (cityName) => {
     setLikedCities((prev) => ({
       ...prev,
-      [city]: !prev[city],
+      [cityName]: !prev[cityName],
     }));
   };
-
-  const filteredCities = cities.filter((city) =>
-    city.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <section className="mb-12 p-12">
@@ -44,19 +37,21 @@ const ContentExploreCities = () => {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-        {filteredCities.map((city, index) => (
+        {filteredCities?.map((city, index) => (
           <div
             key={index}
-            className="h-48 bg-[url('https://th.bing.com/th/id/OIP.DSPmfqu7bA9qnl-nrZUKMQHaFH?rs=1&pid=ImgDetMain')] bg-cover bg-center rounded-lg flex items-center justify-center font-semibold text-lg text-white shadow-md relative"
+            className="h-48 bg-cover bg-center rounded-lg flex items-center justify-center font-semibold text-lg text-white shadow-md relative"
+            style={{
+              backgroundImage: `url("http://localhost:5200${city.thumbnailUrl}")`,
+            }}
           >
-      
             <button
-              onClick={() => toggleLike(city)}
+              onClick={() => toggleLike(city.name)}
               className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill={likedCities[city] ? "red" : "none"}
+                fill={likedCities[city.name] ? "red" : "none"}
                 viewBox="0 0 24 24"
                 stroke="red"
                 className="w-6 h-6"
@@ -70,7 +65,7 @@ const ContentExploreCities = () => {
               </svg>
             </button>
 
-            {city}
+            {city.name}
           </div>
         ))}
       </div>

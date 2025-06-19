@@ -1,10 +1,14 @@
 import axios from "axios";
-
-
+import { useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 //Login
 export const loginApi = async (loginData) => {
   try {
     const response = await axios.post(`/api/Auth/login`, loginData);
+     const token = response.data.token;
+    if (token) {
+      localStorage.setItem("token", token);
+    }
     return response.data;
   } catch (error) {
     throw error.response ? error.response.data : { message: "Server Error" };
@@ -23,7 +27,6 @@ export const registerApi = async (formData) => {
       message: response.data.message || "Registration successful!",
     };
   } catch (error) {
-
     throw {
       data: error.response?.data,
       message: error.response?.data?.message || "Registration Failed",
@@ -31,29 +34,102 @@ export const registerApi = async (formData) => {
   }
 };
 
-//Home Discover 
-export const DescoverApi = async () => {
-  try {
-    const response = await axios.get(`/api/HomePage/GetPlaces`);
-    console.log("Full API Response:", response); 
-    return response.data;
-  } catch (error) {
-    console.error("API Fetch Error:", error);
-    throw error.response ? error.response.data : { message: error.message };
-  }
+//Home Discover
+export const getPlacessApi = async () => {
+  const response = await axios.get(`/api/Places`);
+  return response.data;
 };
-//TourGuide
-
-export const TourGuideApi = async () => {
-  try {
-    const response = await axios.get(`/api/GetTourGuides/GetAllTourGuides`);
-    console.log("Full API Response:", response); 
-    return response.data;
-  } catch (error) {
-    console.error("API Fetch Error:", error);
-    throw error.response ? error.response.data : { message: error.message };
-  }
+export const usePlaces = () => {
+  return useQuery({
+    queryKey: ["places"],
+    queryFn: getPlacessApi,
+  });
 };
 
+//api/Cities
+export const getCitiesApi = async () => {
+  const response = await axios.get(`/api/Cities`);
+  return response.data;
+};
+export const useCities = () => {
+  return useQuery({
+    queryKey: ["cities"],
+    queryFn: getCitiesApi,
+  });
+};
+//api/Hotels
+export const getHotelsApi = async () => {
+  const response = await axios.get(`/api/Hotels`);
+  return response.data;
+};
+export const useHotels = () => {
+  return useQuery({
+    queryKey: ["Hotels"],
+    queryFn: getHotelsApi,
+  });
+};
+
+//api/Restaurants
+export const getRestaurantsApi = async () => {
+  const response = await axios.get(`/api/Restaurants`);
+  return response.data;
+};
+export const useRestaurants = () => {
+  return useQuery({
+    queryKey: ["Restaurants"],
+    queryFn: getRestaurantsApi,
+  });
+};
 
 
+
+
+
+const getPlanApi = async () => {
+  const token = localStorage.getItem("token");
+
+  const response = await axios.get(`/api/Plans`, {
+    headers: {
+      Authorization: `Bearer ${token}`, 
+    },
+  });
+
+  return response.data;
+};
+
+export const usePlans = () => {
+  return useQuery({
+    queryKey: ["Plans"],
+    queryFn: getPlanApi,
+  });
+};
+
+
+//api/TourGuides
+export const getTourGuidesApi = async () => {
+  const token = localStorage.getItem("token");
+  
+  const response = await axios.get(`/api/TourGuides`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return response.data;
+};
+export const useTourGuides = () => {
+  return useQuery({
+    queryKey: ["TourGuides"],
+    queryFn: getTourGuidesApi,
+  });
+};
+
+// api/Places
+export const useFetchPlaceDetails = () => {
+  return useMutation({
+    mutationFn: async (id) => {
+      const response = await axios.get(`http://localhost:5200/api/Places${id}`);
+      return response.data;
+    },
+  });
+};

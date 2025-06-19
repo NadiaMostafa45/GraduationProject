@@ -182,6 +182,15 @@ function SignUpTour() {
             className="w-full px-4 py-2 mb-4 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
           />
           <input
+            type="text"
+            name="city"
+            value={formData.City}
+            onChange={handleChange}
+            required
+            placeholder="City"
+            className="w-full px-4 py-2 mb-4 border border-gray-300 rounded-lg bg-white bg-opacity-80 focus:ring-2 focus:ring-blue-300"
+          />
+          <input
             type="password"
             name="Password"
             value={formData.Password}
