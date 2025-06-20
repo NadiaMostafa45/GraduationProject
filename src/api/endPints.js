@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
-import { useMutation } from "@tanstack/react-query";
+
 //Login
 export const loginApi = async (loginData) => {
   try {
@@ -125,11 +125,41 @@ export const useTourGuides = () => {
 };
 
 // api/Places
-export const useFetchPlaceDetails = () => {
-  return useMutation({
-    mutationFn: async (id) => {
-      const response = await axios.get(`http://localhost:5200/api/Places${id}`);
+export const useFetchPlaceDetails = (id) => {
+  return useQuery({
+    queryKey: ["place-details", id],
+    queryFn: async () => {
+      const response = await axios.get(`/api/Places/${id}`);
       return response.data;
     },
+    enabled: !!id, 
+  });
+};
+//api/places/{id}/activities
+export const useFetchPlaceActivityDetails = (id) => {
+  return useQuery({
+    queryKey: ["place-activity", id],
+    queryFn: async () => {
+      const response = await axios.get(`/api/Places/${id}/activities`);
+      return response.data;
+    },
+    enabled: !!id, 
+  });
+};
+
+export const useFetchTourGuideDetails = (id) => {
+  const token = localStorage.getItem("token");
+
+  return useQuery({
+    queryKey: ["TourGuide", id],
+    queryFn: async () => {
+      const response = await axios.get(`/api/TourGuides/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      return response.data;
+    },
+    enabled: !!id, 
   });
 };

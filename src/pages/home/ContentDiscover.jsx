@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { usePlaces } from "../../api/endPints"
-
+import { Link } from "react-router-dom";
 const ContentDiscover = () => {
   const { data = [], isLoading, error } = usePlaces();
 
@@ -77,6 +77,7 @@ const ContentDiscover = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {filteredItems.map((item) => (
+               <Link to={`/Home/place/${item.id}`} key={item.id}>
             <div
               key={item.id}
               className="bg-white rounded-xl shadow-md hover:shadow-xl transform hover:scale-105 transition duration-300 overflow-hidden"
@@ -138,6 +139,7 @@ const ContentDiscover = () => {
                 <p className="text-center text-sm text-gray-500">{item.type}</p>
               </div>
             </div>
+            </Link>
           ))}
         </div>
       )}

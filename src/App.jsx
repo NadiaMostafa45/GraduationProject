@@ -13,18 +13,31 @@ import ContentExploreCities from "./pages/home/ContentExploreCities";
 import ContentChooseYourPlan from "./pages/home/ContentChooseYourPlan";
 import ContentTourGuide from "./pages/home/ContentTourGuide";
 import HomeContent from "./pages/home/HomeContent/HomeContent";
-import ContentHotels from "./pages/home/ContentHotels"
+import ContentHotels from "./pages/home/ContentHotels";
 import ContentRestaurants from "./pages/home/ContentRestaurants";
 import Hotels from "./pages/Hotels/Hotel";
-import AnotherHead from "./utils/layout/AnotherHead"
-import TourGuide from "./pages/TourGuide/MainTourGuide";
-
+import AnotherHead from "./utils/layout/AnotherHead";
+import TourGuide from "./pages/TourGuide/TourGuide";
+import Places from "./pages/Places/Place";
+import MainAdmin from "./pages/Admin/MainAdmin";
+import HeaderAdmin from "./utils/layout/HeaderAdmin";
 function LayoutWithHeaderFooter() {
   return (
     <>
-      <Header />
+      <Header/>
       <main className="mt-20 min-h-[100vh]">
-        <Outlet /> 
+        <Outlet />
+      </main>
+      <Footer />
+    </>
+  );
+}
+function LayoutAdminWithanotherHeaderFooter() {
+  return (
+    <>
+      <HeaderAdmin/>
+      <main className=" ">
+        <Outlet />
       </main>
       <Footer />
     </>
@@ -33,9 +46,9 @@ function LayoutWithHeaderFooter() {
 function LayoutWithanotherHeaderFooter() {
   return (
     <>
-      <AnotherHead/>
+      <AnotherHead />
       <main className="min-h-[100vh]">
-        <Outlet /> 
+        <Outlet />
       </main>
       <Footer />
     </>
@@ -43,20 +56,15 @@ function LayoutWithanotherHeaderFooter() {
 }
 
 function App() {
-
-
   return (
-
     <Routes>
-    
       <Route path="/" element={<Login />} />
-     
-      <Route path="SignUp" element={<SignUp />} /> 
+
+      <Route path="SignUp" element={<SignUp />} />
       <Route path="ForgetPassward" element={<ForgetPassward />} />
       <Route path="CreateNewPassward" element={<CreateNewPassward />} />
       <Route path="Verify" element={<VerificationPage />} />
 
-     
       <Route element={<LayoutWithHeaderFooter />}>
         <Route path="/Home" element={<HomeContent />} />
         <Route path="/Home/discover" element={<ContentDiscover />} />
@@ -65,16 +73,16 @@ function App() {
         <Route path="/Home/plans" element={<ContentChooseYourPlan />} />
         <Route path="/Home/Restaurants" element={<ContentRestaurants />} />
         <Route path="/Home/tour-guide" element={<ContentTourGuide />} />
-        
       </Route>
-        <Route element={<LayoutWithanotherHeaderFooter />}>
-       
-        <Route path="/Home/MainHotel" element={<Hotels/>}/>
-        <Route path="/Home/MainTourGuide" element={<TourGuide/>}/>
+      <Route element={<LayoutWithanotherHeaderFooter />}>
+        <Route path="/Home/Hotel" element={<Hotels />} />
+        <Route path="/Home/Place/:id" element={<Places />} />
+        <Route path="/Home/TourGuide/:id" element={<TourGuide />} />
       </Route>
-    
+      <Route element={<LayoutAdminWithanotherHeaderFooter />}>
+        <Route path="/Admin" element={<MainAdmin />} />
+      </Route>
     </Routes>
-  
   );
 }
 

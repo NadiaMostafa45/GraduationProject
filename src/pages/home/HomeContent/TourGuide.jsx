@@ -58,16 +58,21 @@ const TourGuide = () => {
 
       <div ref={scrollContainerRef} className="flex space-x-4 overflow-x-auto scrollbar-hide">
         {Tour.map((guide) => (
+         
           <div
             key={guide.id}
             className="min-w-[300px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
           >
+           
             <div className="relative">
+               <Link to={`/Home/TourGuide/${guide.id}`}>
               <img
                 src={`http://localhost:5200${guide.profilePictureUrl}`}
                 alt={guide.name}
                 className="w-full h-48 object-cover"
               />
+             </Link>
+
               {/* Like button */}
               <button
                 className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
