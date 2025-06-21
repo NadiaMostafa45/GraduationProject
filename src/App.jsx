@@ -21,10 +21,16 @@ import TourGuide from "./pages/TourGuide/TourGuide";
 import Places from "./pages/Places/Place";
 import MainAdmin from "./pages/Admin/MainAdmin";
 import HeaderAdmin from "./utils/layout/HeaderAdmin";
+import CreateHotel from "./pages/Admin/CreateHotel";
+import CreatePlace from "./pages/Admin/CreatePlace";
+import CreateRestuarant from "./pages/Admin/CreateRestuarant";
+import CreatePlan from "./pages/Admin/CreatePlan";
+import CreateCity from "./pages/Admin/CreateCities"
+import EditPlace from "./pages/Admin/EditPlace"
 function LayoutWithHeaderFooter() {
   return (
     <>
-      <Header/>
+      <Header />
       <main className="mt-20 min-h-[100vh]">
         <Outlet />
       </main>
@@ -35,14 +41,23 @@ function LayoutWithHeaderFooter() {
 function LayoutAdminWithanotherHeaderFooter() {
   return (
     <>
-      <HeaderAdmin/>
-      <main className=" ">
-        <Outlet />
-      </main>
-      <Footer />
+      <div
+        style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}
+      >
+        <div style={{ display: "flex", flex: 1 }}>
+          <HeaderAdmin />
+
+          <div style={{ flex: 1}}>
+            <Outlet />
+          </div>
+        </div>
+
+        <Footer />
+      </div>
     </>
   );
 }
+
 function LayoutWithanotherHeaderFooter() {
   return (
     <>
@@ -81,6 +96,12 @@ function App() {
       </Route>
       <Route element={<LayoutAdminWithanotherHeaderFooter />}>
         <Route path="/Admin" element={<MainAdmin />} />
+        <Route path="/CreateNewHotel" element={<CreateHotel />} />
+        <Route path="/CreateNewPlace" element={<CreatePlace />} />
+        <Route path="/CreateNewPlan" element={<CreatePlan />} />
+        <Route path="/CreateNewCity" element={<CreateCity />} />
+        <Route path="/CreateNewRestuarant" element={<CreateRestuarant />} />
+        <Route path="/EditPlace/:id" element={<EditPlace/>}/>
       </Route>
     </Routes>
   );

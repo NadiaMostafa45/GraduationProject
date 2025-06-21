@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
-
+import { useMutation } from "@tanstack/react-query";
 //Login
 export const loginApi = async (loginData) => {
   try {
@@ -163,3 +163,61 @@ export const useFetchTourGuideDetails = (id) => {
     enabled: !!id, 
   });
 };
+//api/Cities/id
+export const useFetchCitiesDetails = (id) => {
+  return useQuery({
+    queryKey: ["Cities", id],
+    queryFn: async () => {
+      const response = await axios.get(`/api/Cities/${id}`);
+      return response.data;
+    },
+    enabled: !!id, 
+  });
+};
+//api/Hotels/id
+export const useFetchHotelsDetails = (id) => {
+  return useQuery({
+    queryKey: ["Hotels", id],
+    queryFn: async () => {
+      const response = await axios.get(`/api/Hotels/${id}`);
+      return response.data;
+    },
+    enabled: !!id, 
+  });
+};
+//api/Restaurants/id
+export const useFetchRestaurantsDetails = (id) => {
+  return useQuery({
+    queryKey: ["Restaurants", id],
+    queryFn: async () => {
+      const response = await axios.get(`/api/Restaurants/${id}`);
+      return response.data;
+    },
+    enabled: !!id, 
+  });
+};
+//api/Plans/id
+export const useFetchPlansDetails = (id) => {
+  return useQuery({
+    queryKey: ["Plans", id],
+    queryFn: async () => {
+      const response = await axios.get(`/api/Plans/${id}`);
+      return response.data;
+    },
+    enabled: !!id, 
+  });
+};
+// PUT Place
+export const useUpdatePlace = () => {
+  return useMutation({
+    mutationFn: async ({ id, data }) => {
+      const response = await axios.put(`/api/Places/${id}`, data);
+      return response.data;
+    },
+  });
+};
+
+
+
+
+

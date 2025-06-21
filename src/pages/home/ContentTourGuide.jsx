@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTourGuides } from "../../api/endPints"
-
+import { Link } from "react-router-dom";
 const ContentTourGuide = () => {
   const { data: Tour = [], isLoading, error } = useTourGuides();
   const [searchTerm, setSearchTerm] = useState("");
@@ -34,11 +34,13 @@ const ContentTourGuide = () => {
               className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
             >
               <div className="relative">
+                   <Link to={`/Home/TourGuide/${guide.id}`}>
                 <img
                   src={`http://localhost:5200${guide.profilePictureUrl}`}
                   alt={`${guide.firstName} ${guide.lastName}`}
                   className="w-full h-48 object-cover"
                 />
+                </Link>
                 <span className="absolute bottom-0 right-0 bg-[#162c58] text-white px-3 py-1 rounded text-sm font-semibold">
                   {guide.hourlyRate } EGP/Hr
                 </span>

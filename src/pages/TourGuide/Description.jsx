@@ -67,9 +67,9 @@ const Description = () => {
       <div className="w-full md:w-1/2 flex flex-col justify-around text-left mt-4 md:mt-0">
         <div>
           <h2 className="text-2xl font-bold text-[#275878] mb-2">
-            {tour.firstName}{tour.lastName}
+            {tour.firstName} {tour.lastName}
           </h2>
-          <p className="text-gray-800 mb-2">{tour.description}</p>
+          <p className="text-gray-800 mb-2">{tour.bio}</p>
         </div>
 
         {/* Button and Like */}

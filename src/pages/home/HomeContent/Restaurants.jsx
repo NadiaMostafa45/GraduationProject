@@ -79,6 +79,7 @@ const Restaurants = () => {
             className="min-w-[300px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
           >
             <div className="relative">
+                <Link to={`/Home/Restaurant/${restaurant.id}`}>
               <img
                 src={
                   restaurant.thumbnailUrl ||
@@ -87,6 +88,7 @@ const Restaurants = () => {
                 alt={restaurant.name || "Restaurant"}
                 className="w-full h-48 object-cover"
               />
+              </Link>
               <button
                 className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
                 onClick={() => toggleLike(restaurant.id)}

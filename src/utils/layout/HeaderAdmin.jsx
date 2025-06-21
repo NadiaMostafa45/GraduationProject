@@ -1,24 +1,23 @@
 import { NavLink } from "react-router-dom";
 import {
   Search,
-  MapPin,
   Building,
   Hotel,
   Route,
   UtensilsCrossed,
   Settings,
 } from "lucide-react";
-
+import Logo from "../../assets/Logo-removebg-preview (1).png";
 export default function Dashboard() {
   return (
     <div className="min-h-screen bg-gray-100 flex">
       {/* Sidebar */}
-      <div className="w-80 bg-white shadow-lg">
+      <div className="w-80 bg-slate-200 shadow-lg">
         {/* Header */}
         <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center space-x-2 text-blue-500 mb-6">
-            <MapPin className="w-5 h-5" />
-            <span className="font-medium">Guide To Egypt</span>
+          <div className="flex items-center gap-4 text-[#4f9ed2] font-bold text-lg">
+            <img src={Logo} alt="Logo" className="w-16 h-16" />
+            <span>R7alah</span>
           </div>
 
           <h1 className="text-2xl font-bold text-gray-900 mb-6">Dash Board</h1>
@@ -38,11 +37,11 @@ export default function Dashboard() {
         <div className="p-4 space-y-2">
           {/* Create Place */}
           <NavLink
-            to="/create-place"
+            to="/CreateNewPlace"
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
-                  ? "text-white bg-blue-500"
+                  ? "text-white bg-[#275878]"
                   : "text-gray-700 hover:bg-gray-100"
               }`
             }
@@ -50,14 +49,28 @@ export default function Dashboard() {
             <Building className="w-5 h-5" />
             <span className="font-medium">Create Place</span>
           </NavLink>
-
-          {/* Create Hotel */}
+           {/* Create City */}
           <NavLink
-            to="/create-hotel"
+            to="/CreateNewCity"
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
-                  ? "text-white bg-blue-500"
+                  ? "text-white bg-[#275878]"
+                  : "text-gray-700 hover:bg-gray-100"
+              }`
+            }
+          >
+            <Hotel className="w-5 h-5" />
+            <span className="font-medium">Create City</span>
+          </NavLink>
+
+          {/* Create Hotel */}
+          <NavLink
+            to="/CreateNewHotel"
+            className={({ isActive }) =>
+              `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                isActive
+                  ? "text-white bg-[#275878]"
                   : "text-gray-700 hover:bg-gray-100"
               }`
             }
@@ -66,13 +79,14 @@ export default function Dashboard() {
             <span className="font-medium">Create Hotel</span>
           </NavLink>
 
+
           {/* Create Plan */}
           <NavLink
-            to="/create-plan"
+            to="/CreateNewPlan"
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
-                  ? "text-white bg-blue-500"
+                  ? "text-white bg-[#275878]"
                   : "text-gray-700 hover:bg-gray-100"
               }`
             }
@@ -83,11 +97,11 @@ export default function Dashboard() {
 
           {/* Create Restaurant */}
           <NavLink
-            to="/create-restaurant"
+            to="/CreateNewRestuarant"
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
-                  ? "text-white bg-blue-500"
+                  ? "text-white bg-[#275878]"
                   : "text-gray-700 hover:bg-gray-100"
               }`
             }
@@ -104,8 +118,8 @@ export default function Dashboard() {
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
-                  ? "text-white bg-blue-500"
-                  : "text-gray-700 hover:bg-gray-100"
+                  ? "text-white bg-[#275878]"
+                  : "text-gray-700 "
               }`
             }
           >
@@ -115,17 +129,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <div className="flex-1 p-8">
-        <div className="bg-white rounded-lg shadow-sm h-full flex items-center justify-center">
-          <div className="text-center text-gray-500">
-            <Building className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-            <p className="text-lg">
-              Select an option from the sidebar to get started
-            </p>
-          </div>
-        </div>
-      </div>
+     
     </div>
   );
 }

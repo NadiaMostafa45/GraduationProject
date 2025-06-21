@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { usePlans } from "../../api/endPints";
-
+import { Link } from "react-router-dom";
 const ContentChooseYourPlan = () => {
-  const { data = [], isLoading, error } = usePlans(); // fallback to empty array
+  const { data = [], isLoading, error } = usePlans(); 
 
   const [price, setPrice] = useState(500);
   const [searchTerm, setSearchTerm] = useState("");
@@ -61,11 +61,13 @@ const ContentChooseYourPlan = () => {
               className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
             >
               <div className="relative">
+                  <Link to={`/Home/Plan/${plan.id}`}>
                 <img
                   src={`http://localhost:5200${plan.thumbnailUrl}`}
                   alt={plan.title}
                   className="w-full h-48 object-cover"
                 />
+                </Link>
                 <button
                   className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
                   onClick={() => toggleLike(plan.id)}

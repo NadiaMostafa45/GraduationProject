@@ -1,18 +1,22 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useCities } from "../../../api/endPints";
+
 export default function ExploreCities() {
   const scrollContainerRef = useRef(null);
+
   const handleScroll = (direction) => {
     if (scrollContainerRef.current) {
       const scrollAmount = 200;
       scrollContainerRef.current.scrollLeft += direction * scrollAmount;
     }
   };
+
   const { data, isLoading, error } = useCities();
 
   if (isLoading) return <p>Loading cities...</p>;
   if (error) return <p>Error: {error.message || "Error loading cities."}</p>;
+
   return (
     <section className="mb-12">
       <h2 className="text-start text-2xl font-bold mb-6">
@@ -28,14 +32,17 @@ export default function ExploreCities() {
         {data.map((city) => (
           <div
             key={city.id}
+            to={`/Home/City/${city.id}`}
             className="min-w-[250px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
           >
             <div className="relative">
+               <Link to={`/Home/City/${city.id}`}>
               <img
                 src={`http://localhost:5200${city.thumbnailUrl}`}
                 alt={city.name}
                 className="w-full h-40 object-cover"
               />
+              </Link>
             </div>
             <div className="p-4 text-center">
               <h3 className="text-lg font-semibold text-gray-800">

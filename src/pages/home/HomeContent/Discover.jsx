@@ -55,9 +55,10 @@ const Discover = () => {
           className="flex space-x-4 overflow-x-auto scrollbar-hide"
         >
           {places.map((place) => (
-            <Link to={`/Home/place/${place.id}`} key={place.id}>
+            <div key={place.id}>
               <div className="min-w-[200px] h-[370px] flex flex-col justify-between bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
                 <div className="relative">
+                   <Link to={`/Home/place/${place.id}`}>
                   <img
                     src={`http://localhost:5200${place.thumbnailUrl}`}
                     alt={place.name || "Place"}
@@ -66,6 +67,7 @@ const Discover = () => {
                       e.target.src = "/default-image.png";
                     }}
                   />
+                  </Link>
                   <a
                     href={`https://www.google.com/maps?q=${place.latitude},${place.longitude}`}
                     target="_blank"
@@ -124,7 +126,7 @@ const Discover = () => {
                   <p className="text-sm text-gray-500 text-center">{place.type}</p>
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       ) : (

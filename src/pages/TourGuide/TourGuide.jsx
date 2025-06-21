@@ -24,7 +24,7 @@ function Hotel() {
         <div className="absolute inset-0 bg-black/70 z-10"></div>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white z-20 px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-         {`${tour.firstName} ${tour.lastName}`.split("").map((char, i) => (
+         {`${tour.firstName}  ${tour.lastName}`.split("").map((char, i) => (
               <span
                 key={i}
                 className="opacity-0 animate-fade-in"
@@ -38,7 +38,7 @@ function Hotel() {
             ))}
           </h1>
           <p className="max-w-xl text-sm md:text-base mb-6">
-            {tour.description || "Experience a great stay at our App."}
+            {tour.bio}
           </p>
           <div className="flex gap-4">
             <button className="text-2xl bg-[#2f6d9f] shadow-lg hover:bg-[#24577f] text-white px-10 py-2 rounded-md flex items-center gap-4">

@@ -4,9 +4,7 @@ import { useHotels } from "../../../api/endPints";
 
 const Hotels = () => {
   const { data: hotels, isLoading, error } = useHotels();
-
   const scrollContainerRef = useRef(null);
-
   const [likes, setLikes] = useState({});
   const [stars, setStars] = useState({});
 
@@ -71,11 +69,13 @@ const Hotels = () => {
             className="min-w-[300px] bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
           >
             <div className="relative">
-              <img
-                src={`http://localhost:5200${hotel.thumbnailUrl}`}
-                alt={hotel.name}
-                className="w-full h-48 object-cover"
-              />
+              <Link to={`/Home/Hotel/${hotel.id}`}>
+                <img
+                  src={`http://localhost:5200${hotel.thumbnailUrl}`}
+                  alt={hotel.name}
+                  className="w-full h-48 object-cover"
+                />
+              </Link>
               <button
                 className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md"
                 onClick={() => toggleLike(hotel.id)}

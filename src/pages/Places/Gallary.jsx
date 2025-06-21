@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { useFetchPlaceDetails } from "../../api/endPints"; // تأكد من المسار الصح
+import { useFetchPlaceDetails } from "../../api/endPints"; 
 
 export default function HotelGallery() {
   const { id } = useParams();
