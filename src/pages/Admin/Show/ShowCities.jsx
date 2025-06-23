@@ -47,7 +47,7 @@ const Cities = () => {
                     }}
                     className="absolute top-2 right-2 z-10 bg-white p-1 rounded-full shadow-md hover:bg-blue-100"
                   >
-                     <Link to={`/Home/EditHotel/${city.id}`}>
+                     <Link to={`/EditCity/${city.id}`}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 16 16"

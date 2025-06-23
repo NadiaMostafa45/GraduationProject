@@ -196,15 +196,69 @@ export const useFetchRestaurantsDetails = (id) => {
     enabled: !!id, 
   });
 };
-//api/Plans/id
 export const useFetchPlansDetails = (id) => {
+  const token = localStorage.getItem("token");
+
   return useQuery({
     queryKey: ["Plans", id],
     queryFn: async () => {
-      const response = await axios.get(`/api/Plans/${id}`);
+      const response = await axios.get(
+        `/api/Plans/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
       return response.data;
     },
-    enabled: !!id, 
+    enabled: !!id,
+  });
+};
+// PUT City
+export const useUpdateCity = () => {
+  return useMutation({
+    mutationFn: async ({ id, data }) => {
+      const response = await axios.put(`/api/Cities/${id}`, data);
+      return response.data;
+    },
+  });
+};
+
+// PUT Hotel
+export const useUpdateHotel = () => {
+  return useMutation({
+    mutationFn: async ({ id, data }) => {
+      const response = await axios.put(`/api/Hotels/${id}`, data);
+      return response.data;
+    },
+  });
+};
+// PUT Restaurant
+export const useUpdateRestaurant = () => {
+  return useMutation({
+    mutationFn: async ({ id, data }) => {
+      const response = await axios.put(`/api/Restarants/${id}`, data);
+      return response.data;
+    },
+  });
+};
+export const useUpdatePlan = () => {
+  const token = localStorage.getItem("token");
+
+  return useMutation({
+    mutationFn: async ({ id, data }) => {
+      const response = await axios.put(
+        `/api/Plans/${id}`,
+        data,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      return response.data;
+    },
   });
 };
 // PUT Place
@@ -216,7 +270,51 @@ export const useUpdatePlace = () => {
     },
   });
 };
-
+//post place 
+export const useCreatePlace = () => {
+  return useMutation({
+    mutationFn: async (data) => {
+      const response = await axios.post("/api/Plans", data);
+      return response.data;
+    },
+  });
+};
+//post City
+export const useCreateCity = () => {
+  return useMutation({
+    mutationFn: async (formData) => {
+      const response = await axios.post("/api/Cities", formData);
+      return response.data;
+    },
+  });
+};
+//post Hotel
+export const useCreateHotel = () => {
+  return useMutation({
+    mutationFn: async (formData) => {
+      const response = await axios.post("/api/Hotels", formData);
+      return response.data;
+    },
+  });
+};
+//post Restaurant
+export const useCreateRestaurant = () => {
+  return useMutation({
+    mutationFn: async (formData) => {
+      const response = await axios.post("/api/Restaurants", formData);
+      return response.data;
+    },
+  });
+};
+//post plan
+export const useCreatePlan = () => {
+  return useMutation({
+    mutationFn: async (formData) => {
+      const response = await axios.post("/api/Plans", formData);
+      return response.data;
+    },
+  });
+};
 
 
 

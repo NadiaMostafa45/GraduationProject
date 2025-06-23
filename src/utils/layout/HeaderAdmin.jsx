@@ -10,7 +10,7 @@ import {
 import Logo from "../../assets/Logo-removebg-preview (1).png";
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-gray-100 flex shadow-lg">
       {/* Sidebar */}
       <div className="w-80 bg-slate-200 shadow-lg">
         {/* Header */}
@@ -124,7 +124,7 @@ export default function Dashboard() {
             }
           >
             <Settings className="w-5 h-5" />
-            <span className="font-medium">Setting</span>
+            <span className="block font-medium">Setting</span>
           </NavLink>
         </div>
       </div>

@@ -48,7 +48,7 @@ const Restaurants= () => {
                     }}
                     className="absolute top-2 right-2 z-10 bg-white p-1 rounded-full shadow-md hover:bg-blue-100"
                   >
-                  <Link to={`/Home/EditRestaurant/${res.id}`}>
+                  <Link to={`/EditRestaurant/${res.id}`}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 16 16"

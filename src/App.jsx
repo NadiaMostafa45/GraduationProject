@@ -23,10 +23,14 @@ import MainAdmin from "./pages/Admin/MainAdmin";
 import HeaderAdmin from "./utils/layout/HeaderAdmin";
 import CreateHotel from "./pages/Admin/CreateHotel";
 import CreatePlace from "./pages/Admin/CreatePlace";
-import CreateRestuarant from "./pages/Admin/CreateRestuarant";
+import CreateRestaurant from "./pages/Admin/CreateRestaurant";
 import CreatePlan from "./pages/Admin/CreatePlan";
-import CreateCity from "./pages/Admin/CreateCities"
+import CreateCity from "./pages/Admin/CreateCity"
 import EditPlace from "./pages/Admin/EditPlace"
+import EditCity from "./pages/Admin/EditCity"
+import EditPlan from "./pages/Admin/EditPlan"
+import EditRestaurant from "./pages/Admin/EditRestaurant"
+import EditHotel from "./pages/Admin/EditHotel"
 function LayoutWithHeaderFooter() {
   return (
     <>
@@ -100,8 +104,13 @@ function App() {
         <Route path="/CreateNewPlace" element={<CreatePlace />} />
         <Route path="/CreateNewPlan" element={<CreatePlan />} />
         <Route path="/CreateNewCity" element={<CreateCity />} />
-        <Route path="/CreateNewRestuarant" element={<CreateRestuarant />} />
-        <Route path="/EditPlace/:id" element={<EditPlace/>}/>
+        <Route path="/CreateNewRestuarant" element={<CreateRestaurant />} />
+        <Route path="/EditCity/:id" element={<EditCity/>}/>
+          <Route path="/EditPlan/:id" element={<EditPlan/>}/>
+            <Route path="/EditRestaurant/:id" element={<EditRestaurant/>}/>
+              <Route path="/EditHotel/:id" element={<EditHotel/>}/>
+                <Route path="/EditPlace/:id" element={<EditPlace/>}/>
+                  
       </Route>
     </Routes>
   );
