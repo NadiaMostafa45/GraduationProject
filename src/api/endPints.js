@@ -5,7 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 export const loginApi = async (loginData) => {
   try {
     const response = await axios.post(`/api/Auth/login`, loginData);
-     const token = response.data.token;
+    const token = response.data.token;
     if (token) {
       localStorage.setItem("token", token);
     }
@@ -81,16 +81,12 @@ export const useRestaurants = () => {
   });
 };
 
-
-
-
-
 const getPlanApi = async () => {
   const token = localStorage.getItem("token");
 
   const response = await axios.get(`/api/Plans`, {
     headers: {
-      Authorization: `Bearer ${token}`, 
+      Authorization: `Bearer ${token}`,
     },
   });
 
@@ -104,11 +100,10 @@ export const usePlans = () => {
   });
 };
 
-
 //api/TourGuides
 export const getTourGuidesApi = async () => {
   const token = localStorage.getItem("token");
-  
+
   const response = await axios.get(`/api/TourGuides`, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -132,7 +127,7 @@ export const useFetchPlaceDetails = (id) => {
       const response = await axios.get(`/api/Places/${id}`);
       return response.data;
     },
-    enabled: !!id, 
+    enabled: !!id,
   });
 };
 //api/places/{id}/activities
@@ -143,7 +138,7 @@ export const useFetchPlaceActivityDetails = (id) => {
       const response = await axios.get(`/api/Places/${id}/activities`);
       return response.data;
     },
-    enabled: !!id, 
+    enabled: !!id,
   });
 };
 
@@ -160,7 +155,7 @@ export const useFetchTourGuideDetails = (id) => {
       });
       return response.data;
     },
-    enabled: !!id, 
+    enabled: !!id,
   });
 };
 //api/Cities/id
@@ -171,7 +166,7 @@ export const useFetchCitiesDetails = (id) => {
       const response = await axios.get(`/api/Cities/${id}`);
       return response.data;
     },
-    enabled: !!id, 
+    enabled: !!id,
   });
 };
 //api/Hotels/id
@@ -182,7 +177,7 @@ export const useFetchHotelsDetails = (id) => {
       const response = await axios.get(`/api/Hotels/${id}`);
       return response.data;
     },
-    enabled: !!id, 
+    enabled: !!id,
   });
 };
 //api/Restaurants/id
@@ -193,7 +188,7 @@ export const useFetchRestaurantsDetails = (id) => {
       const response = await axios.get(`/api/Restaurants/${id}`);
       return response.data;
     },
-    enabled: !!id, 
+    enabled: !!id,
   });
 };
 export const useFetchPlansDetails = (id) => {
@@ -202,14 +197,11 @@ export const useFetchPlansDetails = (id) => {
   return useQuery({
     queryKey: ["Plans", id],
     queryFn: async () => {
-      const response = await axios.get(
-        `/api/Plans/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await axios.get(`/api/Plans/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return response.data;
     },
     enabled: !!id,
@@ -248,15 +240,11 @@ export const useUpdatePlan = () => {
 
   return useMutation({
     mutationFn: async ({ id, data }) => {
-      const response = await axios.put(
-        `/api/Plans/${id}`,
-        data,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await axios.put(`/api/Plans/${id}`, data, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return response.data;
     },
   });
@@ -270,52 +258,110 @@ export const useUpdatePlace = () => {
     },
   });
 };
-//post place 
+// post Place
 export const useCreatePlace = () => {
   return useMutation({
     mutationFn: async (data) => {
-      const response = await axios.post("/api/Plans", data);
+      const token = localStorage.getItem("token");
+      const response = await axios.post("/api/Plans", data, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return response.data;
     },
   });
 };
-//post City
+
+// post City
 export const useCreateCity = () => {
   return useMutation({
     mutationFn: async (formData) => {
-      const response = await axios.post("/api/Cities", formData);
+      const token = localStorage.getItem("token");
+      const response = await axios.post("/api/Cities", formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return response.data;
     },
   });
 };
-//post Hotel
+
+// post Hotel
 export const useCreateHotel = () => {
   return useMutation({
     mutationFn: async (formData) => {
-      const response = await axios.post("/api/Hotels", formData);
+      const token = localStorage.getItem("token");
+      const response = await axios.post("/api/Hotels", formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return response.data;
     },
   });
 };
+
 //post Restaurant
 export const useCreateRestaurant = () => {
   return useMutation({
     mutationFn: async (formData) => {
-      const response = await axios.post("/api/Restaurants", formData);
+      const token = localStorage.getItem("token");
+      const response = await axios.post("/api/Restaurants", formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return response.data;
     },
   });
 };
+
 //post plan
 export const useCreatePlan = () => {
   return useMutation({
     mutationFn: async (formData) => {
-      const response = await axios.post("/api/Plans", formData);
+      const token = localStorage.getItem("token");
+      const response = await axios.post("/api/Plans", formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       return response.data;
     },
   });
 };
 
+export const useCreateTourGuideProfile = () => {
+  return useMutation({
+    mutationFn: async (formData) => {
+      const token = localStorage.getItem("token");
 
+      const response = await axios.post("/api/TourGuides/apply", formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
+      return response.data;
+    },
+  });
+};
+
+//get status tourguide
+export function useGetTourGuideStatus() {
+  const token = localStorage.getItem("token");
+
+  return useQuery({
+    queryKey: ["tourGuideStatus"],
+    queryFn: async () => {
+      const response = await axios.get("/api/TourGuides/status", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      console.log("status",response.data);
+      return response.data;
+    },
+  });
+}
 

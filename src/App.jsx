@@ -31,6 +31,7 @@ import EditCity from "./pages/Admin/EditCity"
 import EditPlan from "./pages/Admin/EditPlan"
 import EditRestaurant from "./pages/Admin/EditRestaurant"
 import EditHotel from "./pages/Admin/EditHotel"
+import ApplayAsTourGuide from "./pages/home/HomeContent/ApplyAsTourGuide"
 function LayoutWithHeaderFooter() {
   return (
     <>
@@ -92,6 +93,7 @@ function App() {
         <Route path="/Home/plans" element={<ContentChooseYourPlan />} />
         <Route path="/Home/Restaurants" element={<ContentRestaurants />} />
         <Route path="/Home/tour-guide" element={<ContentTourGuide />} />
+        <Route path="/Home/ApplayAsTourGuide" element={<ApplayAsTourGuide />} />
       </Route>
       <Route element={<LayoutWithanotherHeaderFooter />}>
         <Route path="/Home/Hotel" element={<Hotels />} />

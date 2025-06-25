@@ -48,6 +48,9 @@ const Header = () => {
           <NavLink to="/Home/tour-guide" className="main hover:text-[#4f9ed2]">
             Tour Guide
           </NavLink>
+           <NavLink to="/Home/ApplayAsTourGuide" className="main hover:text-[#4f9ed2]">
+            Apply as a TourGuide
+          </NavLink>
         </nav>
 
         {/* User Section */}

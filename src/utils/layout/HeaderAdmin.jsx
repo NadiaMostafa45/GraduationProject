@@ -6,21 +6,40 @@ import {
   Route,
   UtensilsCrossed,
   Settings,
+  Menu,
+  X,
 } from "lucide-react";
-import Logo from "../../assets/Logo-removebg-preview (1).png";
-export default function Dashboard() {
-  return (
-    <div className="min-h-screen bg-gray-100 flex shadow-lg">
-      {/* Sidebar */}
-      <div className="w-80 bg-slate-200 shadow-lg">
-        {/* Header */}
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center gap-4 text-[#4f9ed2] font-bold text-lg">
-            <img src={Logo} alt="Logo" className="w-16 h-16" />
-            <span>R7alah</span>
-          </div>
 
-          <h1 className="text-2xl font-bold text-gray-900 mb-6">Dash Board</h1>
+import { useState } from "react";
+
+export default function Dashboard() {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  const toggleSidebar = () => {
+    setSidebarOpen(!sidebarOpen);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex">
+      {/* Toggle Button */}
+      <button
+        onClick={toggleSidebar}
+        className="fixed top-4 left-4 z-50  bg-white rounded-md shadow-lg hover:bg-gray-50 transition-colors"
+      >
+        {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+      </button>
+
+      {/* Sidebar */}
+      <div
+        className={`fixed z-40 top-0 left-0 h-full bg-slate-200 shadow-lg transform ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        } transition-transform duration-300 w-80`}
+      >
+        {/* Header */}
+        <div className="p-6 border-b border-gray-200 mt-20">
+        
+
+          <h1 className="text-2xl font-bold text-gray-900 mb-6">Dashboard</h1>
 
           {/* Search Bar */}
           <div className="relative">
@@ -35,9 +54,9 @@ export default function Dashboard() {
 
         {/* Menu Items */}
         <div className="p-4 space-y-2">
-          {/* Create Place */}
           <NavLink
             to="/CreateNewPlace"
+            onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
@@ -49,9 +68,10 @@ export default function Dashboard() {
             <Building className="w-5 h-5" />
             <span className="font-medium">Create Place</span>
           </NavLink>
-           {/* Create City */}
+
           <NavLink
             to="/CreateNewCity"
+            onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
@@ -64,9 +84,9 @@ export default function Dashboard() {
             <span className="font-medium">Create City</span>
           </NavLink>
 
-          {/* Create Hotel */}
           <NavLink
             to="/CreateNewHotel"
+            onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
@@ -79,10 +99,9 @@ export default function Dashboard() {
             <span className="font-medium">Create Hotel</span>
           </NavLink>
 
-
-          {/* Create Plan */}
           <NavLink
             to="/CreateNewPlan"
+            onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
@@ -95,9 +114,9 @@ export default function Dashboard() {
             <span className="font-medium">Create Plan</span>
           </NavLink>
 
-          {/* Create Restaurant */}
           <NavLink
             to="/CreateNewRestuarant"
+            onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
@@ -112,24 +131,23 @@ export default function Dashboard() {
         </div>
 
         {/* Settings at bottom */}
-        <div className="absolute bottom-6 left-4 right-4">
+        <div className="w-fit absolute bottom-6 left-4 right-4">
           <NavLink
             to="/settings"
+            onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
               `w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
-                isActive
-                  ? "text-white bg-[#275878]"
-                  : "text-gray-700 "
+                isActive ? "text-white bg-[#275878]" : "text-gray-700 "
               }`
             }
           >
-            <Settings className="w-5 h-5" />
-            <span className="block font-medium">Setting</span>
+            <div className="flex items-center space-x-2 w-fit">
+              <Settings className="w-5 h-5" />
+              <span className="font-medium">Settings</span>
+            </div>
           </NavLink>
         </div>
       </div>
-
-     
     </div>
   );
 }

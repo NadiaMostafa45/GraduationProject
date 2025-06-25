@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { usePlaces } from "../../../api/endPints";
-// import { FiEdit } from "react-icons/fi";
+
 
 const Discover = () => {
   const { data: places = [], isLoading, error } = usePlaces();
@@ -15,7 +15,7 @@ const Discover = () => {
   };
 
   return (
-    <section className=" cursor-pointer pl-4 pr-4 ">
+    <section className=" cursor-pointer ">
       <h2 className="text-start text-2xl font-bold ">
         <Link
           className="main hover:text-[#4f9ed2] font-bold"
@@ -75,7 +75,7 @@ const Discover = () => {
                         e.target.src = "/default-image.png";
                       }}
                     />
-                    <div className="absolute bottom-0 left-0 w-full bg-white bg-opacity-80 text-center text-xs font-semibold py-1 px-2">
+                    <div className="absolute bottom-0 left-0 w-full bg-white bg-opacity-80 text-center text-xs font-semibold py-1 ">
                       {place.name}
                     </div>
                   </div>
@@ -89,7 +89,7 @@ const Discover = () => {
       )}
 
        {/* Scroll Buttons Under Images */}
-      <div className="flex justify-end mt-1 pr-2">
+      <div className="flex justify-end mt-1 ">
         <div className="flex space-x-4">
           <button
             className="w-10 h-10 flex justify-center items-center rounded-full border-2 bg-white border-blue-500 text-[#46a0db] shadow-lg hover:bg-blue-100 transition duration-300"

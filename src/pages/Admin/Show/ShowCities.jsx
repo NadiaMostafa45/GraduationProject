@@ -15,7 +15,7 @@ const Cities = () => {
   };
 
   return (
-    <section className=" cursor-pointer pl-4 pr-4 ">
+    <section className=" cursor-pointer  ">
       <h2 className="text-start text-2xl font-bold ">
         <Link
           className="main hover:text-[#4f9ed2] font-bold"
@@ -75,7 +75,7 @@ const Cities = () => {
                         e.target.src = "/default-image.png";
                       }}
                     />
-                    <div className="absolute bottom-0 left-0 w-full bg-white bg-opacity-80 text-center text-xs font-semibold py-1 px-2">
+                    <div className="absolute bottom-0 left-0 w-full bg-white bg-opacity-80 text-center text-xs font-semibold py-1 ">
                       {city.name}
                     </div>
                   </div>

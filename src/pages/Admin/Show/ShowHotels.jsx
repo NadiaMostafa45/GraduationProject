@@ -15,7 +15,7 @@ const Hotels= () => {
   };
 
   return (
-    <section className=" cursor-pointer pl-4 pr-4 ">
+    <section className=" cursor-pointer  ">
       <h2 className="text-start text-2xl font-bold ">
         <Link
           className="main hover:text-[#4f9ed2] font-bold"
@@ -47,7 +47,8 @@ const Hotels= () => {
                     }}
                     className="absolute top-2 right-2 z-10 bg-white p-1 rounded-full shadow-md hover:bg-blue-100"
                   >
-                     <Link to={`/EditHotel/${hotel.id}`}>
+                     <Link to={`/
+                      EditHotel/${hotel.id}`}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 16 16"
@@ -75,7 +76,7 @@ const Hotels= () => {
                         e.target.src = "/default-image.png";
                       }}
                     />
-                    <div className="absolute bottom-0 left-0 w-full bg-white bg-opacity-80 text-center text-xs font-semibold py-1 px-2">
+                    <div className="absolute bottom-0 left-0 w-full bg-white bg-opacity-80 text-center text-xs font-semibold py-1 ">
                       {hotel.name}
                     </div>
                   </div>

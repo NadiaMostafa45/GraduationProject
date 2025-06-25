@@ -107,17 +107,21 @@ export default function AddPlaceForm() {
 
   return (
     <div className="w-full min-h-screen bg-slate-100">
-      <div className="bg-slate-200 py-4 px-6 flex justify-between items-center shadow-lg">
+     <div className="bg-slate-200 py-4 px-6 flex justify-around items-center shadow-lg">
         <div className="flex items-center gap-2">
-          <Home className="w-5 h-5 text-gray-700" />
+         
           <h1 className="text-xl font-bold text-gray-800">Add New Place</h1>
         </div>
+         <div className="">
+         
         <Link
           to="/Admin"
-          className="bg-[#275878] text-white px-4 py-2 rounded hover:bg-[#133348]"
+          className="flex gap-2 items-center bg-[#275878] text-white px-4 py-2 rounded hover:bg-[#133348]"
         >
-          Back
+          <Home className="w-5 h-5 text-gray-700" />
+      <span> Home</span> 
         </Link>
+         </div>
       </div>
 
       <div className="max-w-6xl mx-auto bg-white p-6 mt-6 shadow rounded space-y-4">
